@@ -1,21 +1,21 @@
 import React from 'react';
 
 const ROW_ONE = [
-  { text: 'Make Yours Dreams Happen', style: 'marquee-solid' },
-  { text: 'Malabar Dum', style: 'marquee-outline' },
-  { text: 'Duck Mappas', style: 'marquee-solid' },
+  { text: 'Malabar Dum Biriyani', style: 'marquee-solid' },
+  { text: 'Duck Mappas', style: 'marquee-outline' },
+  { text: 'Charcoal Tandoori', style: 'marquee-solid' },
   { text: 'Sealed in Copper', style: 'marquee-outline' },
   { text: 'Royal Kerala Sadhya', style: 'marquee-solid' },
-  { text: 'Live Counters', style: 'marquee-outline' },
+  { text: 'Malabar Roast Fish', style: 'marquee-outline' },
 ];
 
 const ROW_TWO = [
-  { text: 'Irinjalakuda', style: 'marquee-amber' },
-  { text: 'Avittathur', style: 'marquee-outline' },
   { text: 'Nadan Beef & Porotta', style: 'marquee-amber' },
-  { text: 'Exotic Herbal Tea Bar', style: 'marquee-outline' },
+  { text: 'Sponge Appam', style: 'marquee-outline' },
   { text: 'Palada Payasam', style: 'marquee-amber' },
-  { text: 'കാര്യസ്ഥൻ', style: 'marquee-amber ml-script' },
+  { text: 'Exotic Herbal Tea Bar', style: 'marquee-outline' },
+  { text: 'Warm Carrot Halwa', style: 'marquee-amber' },
+  { text: 'Paneer Tikka', style: 'marquee-outline' },
 ];
 
 export default function MarqueeBand() {
