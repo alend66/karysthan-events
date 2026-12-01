@@ -3316,8 +3316,8 @@ video {
 .eeco-van {
   position: absolute;
   left: clamp(14px, 5vw, 72px);
-  bottom: calc(10px + env(safe-area-inset-bottom));
-  width: clamp(172px, 19vw, 256px);
+  bottom: calc(19px + env(safe-area-inset-bottom));
+  width: clamp(180px, 19.5vw, 260px);
   animation: eecoBob 0.85s ease-in-out infinite alternate;
   transition: rotate 0.22s ease-out;
   will-change: transform;
@@ -3338,9 +3338,9 @@ video {
 
 .eeco-wheel {
   position: absolute;
-  width: 14.8%;
+  width: 6.8%;
   aspect-ratio: 1;
-  margin: -7.4% 0 0 -7.4%;
+  margin: -3.4% 0 0 -3.4%;
   border-radius: 50%;
   will-change: transform;
 }
@@ -3353,8 +3353,8 @@ video {
 
 .eeco-beam {
   position: absolute;
-  left: 93%;
-  top: 63%;
+  left: 98.2%;
+  top: 63.5%;
   transform-origin: 0% 50%;
   transform: translateY(-50%) rotate(4deg);
   width: clamp(110px, 22vw, 260px);
@@ -3366,7 +3366,7 @@ video {
 
 .eeco-lamp-glow {
   position: absolute;
-  left: 91.5%;
+  left: 97%;
   top: 61.5%;
   width: 9px;
   height: 9px;
@@ -3466,8 +3466,8 @@ video {
 
   .eeco-van {
     left: 12px;
-    width: 146px;
-    bottom: calc(7px + env(safe-area-inset-bottom));
+    width: 156px;
+    bottom: calc(13px + env(safe-area-inset-bottom));
   }
 
   .eeco-svg {
