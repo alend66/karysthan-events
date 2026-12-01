@@ -203,8 +203,8 @@ export const EXECUTION_STANDARDS = [
   },
   {
     num: '02',
-    title: 'Branded Container Fleet',
-    desc: 'Hot vessels travel sealed inside our black-and-orange Tata Ace Mint box truck (KL 07 CR 1828) right to your venue.',
+    title: 'Branded Catering Fleet',
+    desc: 'Hot vessels travel sealed inside our black-and-orange Karyasthan catering Traveller fleet (KL 07 CR 1828) right to your venue.',
   },
   {
     num: '03',
