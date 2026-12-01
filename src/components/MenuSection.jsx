@@ -34,25 +34,31 @@ export default function MenuSection({
           </p>
         </div>
 
-        {/* CATEGORY TABS */}
-        <div className="menu-tabs" role="tablist" aria-label="Catering menu categories">
-          {MENU_CATEGORIES.map((cat) => {
-            const pickedInCat = cat.items.some((i) => shortlist.includes(i.name));
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={cat.id === currentCat.id}
-                className={`menu-tab-btn ${cat.id === currentCat.id ? 'active' : ''}`}
-                onClick={() => onChangeCategory(cat.id)}
-              >
-                {pickedInCat && <span className="menu-tab-picked-dot" aria-hidden="true" />}
-                <span>{cat.label}</span>
-                <span className="menu-tab-count">0{cat.items.length}</span>
-              </button>
-            );
-          })}
+        {/* CATEGORY TABS + SEPARATE PREP HAIRLINE CHIP */}
+        <div className="menu-tabs-bar">
+          <div className="menu-tabs" role="tablist" aria-label="Catering menu categories">
+            {MENU_CATEGORIES.map((cat) => {
+              const pickedInCat = cat.items.some((i) => shortlist.includes(i.name));
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={cat.id === currentCat.id}
+                  className={`menu-tab-btn ${cat.id === currentCat.id ? 'active' : ''}`}
+                  onClick={() => onChangeCategory(cat.id)}
+                >
+                  {pickedInCat && <span className="menu-tab-picked-dot" aria-hidden="true" />}
+                  <span>{cat.label}</span>
+                  <span className="menu-tab-count">0{cat.items.length}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="menu-prep-chip">
+            Separate Veg / Sadhya &amp; Non-Veg Prep
+          </span>
         </div>
 
         {/* EDITORIAL MENU ROWS */}
@@ -80,7 +86,7 @@ export default function MenuSection({
 
         <div className="menu-footer-note">
           <span className="mono-eyebrow">
-            BESPOKE PACKAGES FOR 50 TO 5,000+ GUESTS · VEG, NON-VEG &amp; TRADITIONAL SADHYA AVAILABLE
+            INCLUDES TANDOORI, SADHYA &amp; PAYASAM TASTINGS · LOCK 2026–27 DATES ON WHATSAPP (+91 97472 08500)
           </span>
 
           <button type="button" onClick={onOpenBooking} className="btn-gold-pill">

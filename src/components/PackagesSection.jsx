@@ -21,8 +21,8 @@ export default function PackagesSection({ onConfigurePackage }) {
           </div>
 
           <p className="reels-sub">
-            Three Kerala celebration menus — every dish, live counter, and floral stage
-            detail is custom-quoted per plate to your guest count.
+            Three Kerala celebration menus — Custom Per-Plate Quote · Zero Hidden Costs ·
+            Pre-Event Tasting available at our Avittathur kitchen.
           </p>
         </div>
 
@@ -83,6 +83,21 @@ export default function PackagesSection({ onConfigurePackage }) {
                     <MessageCircle size={13} color="#4ade80" />
                     <span>1-TAP WHATSAPP QUOTE ↗</span>
                   </a>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onConfigurePackage({
+                        ...pkg.modalPreset,
+                        addons: Array.from(
+                          new Set([...(pkg.modalPreset.addons || []), 'Request Kitchen Tasting'])
+                        ),
+                      })
+                    }
+                    className="package-tasting-link"
+                  >
+                    Request Kitchen Tasting →
+                  </button>
                 </div>
               </article>
             );

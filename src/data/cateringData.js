@@ -195,6 +195,29 @@ export const PROCESS_STEPS = [
   },
 ];
 
+export const EXECUTION_STANDARDS = [
+  {
+    num: '01',
+    title: 'Avittathur Base Kitchen',
+    desc: 'Whole spices roasted fresh and all Sadhya, Dum Biriyani, Tandoori & Payasam prepared in-house under strict hygiene.',
+  },
+  {
+    num: '02',
+    title: 'Branded Container Fleet',
+    desc: 'Hot vessels travel sealed inside our black-and-orange Tata Ace Mint box truck (KL 07 CR 1828) right to your venue.',
+  },
+  {
+    num: '03',
+    title: 'Uniformed Service Captains',
+    desc: 'Trained, uniformed teams manage multi-batch Sadhya sittings, live counters, and floral stage coordination.',
+  },
+  {
+    num: '04',
+    title: 'Tastings & Clear Quotes',
+    desc: 'Sample dishes at our Avittathur kitchen prior to booking, backed by transparent, itemized per-plate quotes.',
+  },
+];
+
 export const FEATURED_REELS = [
   {
     id: 'showcase',

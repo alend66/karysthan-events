@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroShowcase from './components/HeroShowcase';
+import ConciergeStrip from './components/ConciergeStrip';
 import MarqueeBand from './components/MarqueeBand';
 import ManifestoSection from './components/ManifestoSection';
 import ProcessSection from './components/ProcessSection';
@@ -57,6 +58,17 @@ export default function App() {
     setBookingOpen(true);
   };
 
+  const handleBookTasting = () => {
+    setBookingPreset({
+      packageName: 'Avittathur Kitchen Tasting',
+      eventType: 'Wedding Reception',
+      guests: '300 - 500',
+      addons: ['Request Kitchen Tasting'],
+      _ts: Date.now(),
+    });
+    setBookingOpen(true);
+  };
+
   return (
     <>
       <Navbar
@@ -66,6 +78,7 @@ export default function App() {
 
       <main>
         <HeroShowcase onSelectMenuCategory={setActiveMenuCategory} />
+        <ConciergeStrip onBookTasting={handleBookTasting} />
         <MarqueeBand />
         <ManifestoSection />
         <ProcessSection />

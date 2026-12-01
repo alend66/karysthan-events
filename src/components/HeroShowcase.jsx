@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BRAND, HERO_DISHES } from '../data/cateringData';
 
 const SPARK_POSITIONS = [
@@ -136,10 +136,6 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
   const hasDualFrames = dish.stillImage !== dish.actionImage;
   const isPayasam = dish.id === 'payasam';
 
-  const checkDateWa = `https://wa.me/${BRAND.leadContact.whatsappNumber}?text=${encodeURIComponent(
-    `Hello Karyasthan Events & Caterers, I would like to check celebration date availability and inquire about ${dish.titleLine1} ${dish.titleLine2}.`
-  )}`;
-
   return (
     <section
       id="top"
@@ -187,25 +183,6 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
             >
               <span>ON THE MENU</span>
               <ArrowRight size={12} />
-            </a>
-          </div>
-
-          <div className="hero-action-row">
-            <a href={BRAND.leadContact.phoneHref} className="hero-call-pill">
-              <Phone size={13} />
-              <span className="hero-btn-desktop">CALL {BRAND.leadContact.phoneDisplay}</span>
-              <span className="hero-btn-mobile">97472 08500</span>
-            </a>
-
-            <a
-              href={checkDateWa}
-              target="_blank"
-              rel="noreferrer"
-              className="hero-wa-ghost"
-            >
-              <MessageCircle size={13} color="#4ade80" />
-              <span className="hero-btn-desktop">WHATSAPP DATE</span>
-              <span className="hero-btn-mobile">WHATSAPP</span>
             </a>
           </div>
         </div>

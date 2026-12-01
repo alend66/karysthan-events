@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { PROCESS_STEPS } from '../data/cateringData';
+import { PROCESS_STEPS, EXECUTION_STANDARDS } from '../data/cateringData';
 import { useReveal } from '../hooks/useReveal';
 
 export default function ProcessSection() {
@@ -101,6 +101,21 @@ export default function ProcessSection() {
 
         <div className="process-progress-bar" aria-hidden="true">
           <div className="process-progress-fill" style={{ width: `${scrollState.pct}%` }} />
+        </div>
+      </div>
+
+      {/* COMPETITOR-BENCHMARKED 4 EXECUTION STANDARDS CARDS */}
+      <div className="container">
+        <div className="standards-grid">
+          {EXECUTION_STANDARDS.map((item) => (
+            <div key={item.num} className="standard-card">
+              <span className="mono-eyebrow mono-accent" style={{ fontSize: '0.64rem' }}>
+                STANDARD {item.num}
+              </span>
+              <h3 className="standard-title">{item.title}</h3>
+              <p className="standard-desc">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

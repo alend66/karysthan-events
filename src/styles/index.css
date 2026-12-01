@@ -1083,7 +1083,7 @@ video {
   opacity: 0.85;
 }
 
-/* ==================== 01 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â MANIFESTO (SCROLL ILLUMINATED) ==================== */
+/* ==================== 01 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â MANIFESTO (SCROLL ILLUMINATED) ==================== */
 .manifesto-section {
   padding: clamp(6rem, 12vw, 11rem) 0;
   background: var(--bg-obsidian);
@@ -1140,7 +1140,7 @@ video {
   transform: scale(1.18);
 }
 
-/* ==================== 02 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIVE STEPS PROCESS ==================== */
+/* ==================== 02 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â FIVE STEPS PROCESS ==================== */
 .process-section {
   padding: clamp(5rem, 10vw, 9rem) 0;
   background: var(--bg-void);
@@ -1359,7 +1359,7 @@ video {
   color: var(--text-cream);
 }
 
-/* ==================== 03 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â LIVE CELEBRATIONS (5 REAL VIDEOS) ==================== */
+/* ==================== 03 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â LIVE CELEBRATIONS (5 REAL VIDEOS) ==================== */
 .reels-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-obsidian);
@@ -1680,7 +1680,7 @@ video {
   background: #100d0a;
 }
 
-/* ==================== 04 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ELEVEN SPICES ==================== */
+/* ==================== 04 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ELEVEN SPICES ==================== */
 .spices-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-void);
@@ -1765,7 +1765,7 @@ video {
   color: rgba(214, 202, 184, 0.75);
 }
 
-/* ==================== 05 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â THE MENU ==================== */
+/* ==================== 05 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â THE MENU ==================== */
 .menu-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-obsidian);
@@ -1939,7 +1939,7 @@ video {
   gap: 1rem;
 }
 
-/* ==================== 06 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SIGNATURE PACKAGES ==================== */
+/* ==================== 06 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â SIGNATURE PACKAGES ==================== */
 .packages-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-void);
@@ -2174,7 +2174,7 @@ video {
   text-align: center;
 }
 
-/* ==================== 07 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PROMISE CAROUSEL ==================== */
+/* ==================== 07 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â PROMISE CAROUSEL ==================== */
 .promise-section {
   padding: clamp(6rem, 12vw, 10.5rem) 0;
   background: var(--bg-obsidian);
@@ -2242,7 +2242,7 @@ video {
   background: var(--accent-gold);
 }
 
-/* ==================== 08 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FAQ ACCORDION (SYMMETRICAL 2-COL) ==================== */
+/* ==================== 08 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â FAQ ACCORDION (SYMMETRICAL 2-COL) ==================== */
 .faq-section {
   padding: clamp(5.5rem, 11vw, 9.5rem) 0;
   background: var(--bg-void);
@@ -2347,7 +2347,7 @@ video {
   color: rgba(214, 202, 184, 0.82);
 }
 
-/* ==================== 09 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CONTACT HUB & MONUMENTAL FOOTER ==================== */
+/* ==================== 09 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â CONTACT HUB & MONUMENTAL FOOTER ==================== */
 .contact-section {
   padding: clamp(6rem, 11vw, 10rem) 0 0;
   background: linear-gradient(180deg, #0b0908 0%, #070605 100%);
@@ -2997,32 +2997,6 @@ video {
     font-size: 0.98rem;
   }
 
-  /* Equal 2-column Call + WhatsApp row so hero fits Android 360px & iPhone SE 375x667 cleanly */
-  .hero-action-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    width: 100%;
-    margin-bottom: 0.15rem;
-  }
-
-  .hero-btn-desktop {
-    display: none;
-  }
-
-  .hero-btn-mobile {
-    display: inline;
-  }
-
-  .hero-call-pill,
-  .hero-wa-ghost {
-    width: 100%;
-    justify-content: center;
-    padding: 0.5rem 0.65rem;
-    font-size: 0.64rem;
-    min-height: 38px;
-  }
-
   .hero-dish-visual {
     width: min(84vw, 350px);
     height: min(30dvh, 250px);
@@ -3373,7 +3347,7 @@ video {
 .eeco-beam {
   position: absolute;
   left: 93%;
-  top: 63%;
+  top: 66%;
   transform-origin: 0% 50%;
   transform: translateY(-50%) rotate(4deg);
   width: clamp(110px, 22vw, 260px);
@@ -3386,7 +3360,7 @@ video {
 .eeco-lamp-glow {
   position: absolute;
   left: 92%;
-  top: 62%;
+  top: 65%;
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -3538,5 +3512,279 @@ video {
   .hero-stamp {
     width: 64px;
     height: 64px;
+  }
+}
+
+
+
+/* ==================== SECTION 02: POST-HERO CONCIERGE STRIP ==================== */
+.concierge-strip {
+  background: #0e0b09;
+  border-top: 1px solid rgba(244, 196, 48, 0.18);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.15rem 0;
+}
+
+.concierge-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.concierge-strip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.concierge-strip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.concierge-strip-line {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  font-weight: 500;
+  color: var(--text-cream);
+  line-height: 1.3;
+}
+
+.concierge-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.concierge-btn-pair {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.concierge-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5c518 0%, #e0962a 100%);
+  color: #090807;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.concierge-call-btn:hover {
+  transform: translateY(-1px);
+}
+
+.concierge-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.44);
+  background: rgba(74, 222, 128, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #dcfce7;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.concierge-wa-btn:hover {
+  background: rgba(74, 222, 128, 0.2);
+  border-color: var(--accent-green);
+}
+
+.concierge-tasting-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  border-bottom: 1px solid rgba(232, 168, 56, 0.36);
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+
+.concierge-tasting-link:hover {
+  color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+}
+
+/* ==================== COMPETITOR EXECUTION STANDARDS STRIP ==================== */
+.standards-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.standard-card {
+  background: #0d0b09;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.25rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.standard-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--text-cream);
+  line-height: 1.25;
+}
+
+.standard-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-warm);
+  opacity: 0.88;
+}
+
+/* ==================== PORTRAIT VIDEO FRAMING + MENU PREP CHIP + PACKAGE TASTING ==================== */
+.polaroid-frame.is-portrait video {
+  object-position: center 22%;
+}
+
+.menu-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.2rem;
+}
+
+.menu-tabs-bar .menu-tabs {
+  margin-bottom: 0;
+}
+
+.menu-prep-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.46rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 196, 48, 0.28);
+  background: rgba(232, 168, 56, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  white-space: nowrap;
+}
+
+.package-tasting-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  opacity: 0.88;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.package-tasting-link:hover {
+  opacity: 1;
+  color: var(--accent-yellow);
+}
+
+/* ==================== MOBILE RESPONSIVE OVERRIDES FOR NEW STRIPS ==================== */
+@media (max-width: 1023px) {
+  .standards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .concierge-strip {
+    padding: 16px 0;
+  }
+
+  .concierge-strip-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .concierge-strip-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.13em;
+  }
+
+  .concierge-strip-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    width: 100%;
+  }
+
+  .concierge-btn-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .concierge-call-btn,
+  .concierge-wa-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: clamp(10.5px, 2.9vw, 13px);
+    letter-spacing: 0.08em;
+  }
+
+  .concierge-tasting-link {
+    align-self: center;
+  }
+
+  .standards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .menu-tabs-bar {
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .menu-prep-chip {
+    font-size: 0.58rem;
   }
 }
