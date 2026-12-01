@@ -204,7 +204,7 @@ export const EXECUTION_STANDARDS = [
   {
     num: '02',
     title: 'Branded Catering Fleet',
-    desc: 'Hot vessels travel sealed inside our black-and-orange Karyasthan catering Traveller fleet (KL 07 CR 1828) right to your venue.',
+    desc: 'Hot vessels travel sealed inside our Karyasthan Force Traveller catering fleet (KL 07 CR 1828) right to your venue.',
   },
   {
     num: '03',

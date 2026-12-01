@@ -77,221 +77,203 @@ export default function DeliveryVanRoad({ isModalOpen }) {
           <i />
         </div>
 
-        {/* Custom Karyasthan Black & Orange Force Traveller Van (KL 07 CR 1828) */}
+        {/* Classic White, Grey & Saffron-Orange Force Traveller with Basket Rack — KARYASTHAN */}
         <svg
           className="eeco-svg"
-          viewBox="0 0 380 156"
+          viewBox="0 0 400 200"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Karyasthan Events and Caterers Force Traveller KL 07 CR 1828"
+          aria-label="Karyasthan Events and Caterers Force Traveller"
         >
           <defs>
-            <linearGradient id="travBodyGrad" x1="185" y1="22" x2="185" y2="128" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#26201a" />
-              <stop offset="48%" stopColor="#14100d" />
-              <stop offset="100%" stopColor="#090807" />
+            <linearGradient id="ftBodyWhite" x1="190" y1="36" x2="190" y2="165" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#fcfbf9" />
+              <stop offset="56%" stopColor="#efece6" />
+              <stop offset="86%" stopColor="#dedad2" />
+              <stop offset="100%" stopColor="#c6c1b7" />
             </linearGradient>
-            <linearGradient id="travGlassGrad" x1="170" y1="36" x2="170" y2="70" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#1b1917" />
-              <stop offset="100%" stopColor="#090807" />
+            <linearGradient id="ftGlass" x1="170" y1="50" x2="170" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#3c4249" />
+              <stop offset="52%" stopColor="#262b30" />
+              <stop offset="100%" stopColor="#1b1e22" />
             </linearGradient>
-            <linearGradient id="travOrangeWave" x1="20" y1="74" x2="340" y2="118" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#f59e0b" />
-              <stop offset="100%" stopColor="#ea580c" />
+            <linearGradient id="ftBumperDark" x1="350" y1="136" x2="350" y2="165" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#2c2f33" />
+              <stop offset="100%" stopColor="#151618" />
             </linearGradient>
           </defs>
 
-          {/* Low-Profile Commercial Roof Rack Rail + 4 Glowing Roof Marker Lights */}
-          <path d="M40 22 L44 15 H238 L244 22" stroke="#96856c" strokeWidth="1.6" strokeLinecap="round" />
-          <line x1="88" y1="15" x2="88" y2="22" stroke="#756651" strokeWidth="1.4" />
-          <line x1="142" y1="15" x2="142" y2="22" stroke="#756651" strokeWidth="1.4" />
-          <line x1="196" y1="15" x2="196" y2="22" stroke="#756651" strokeWidth="1.4" />
-          <rect x="242" y="17" width="40" height="4.5" rx="1.8" fill="#181411" />
-          <rect x="245" y="14.5" width="6.5" height="4" rx="1.2" fill="#ef4444" stroke="#fca5a5" strokeWidth="0.5" />
-          <rect x="254" y="14.5" width="6.5" height="4" rx="1.2" fill="#f97316" stroke="#fed7aa" strokeWidth="0.5" />
-          <rect x="263" y="14.5" width="6.5" height="4" rx="1.2" fill="#ef4444" stroke="#fca5a5" strokeWidth="0.5" />
-          <rect x="272" y="14.5" width="6.5" height="4" rx="1.2" fill="#f97316" stroke="#fed7aa" strokeWidth="0.5" />
+          {/* Subtle Underbody Chassis Rail, Diff & Tyres Depth */}
+          <rect x="34" y="156" width="320" height="8" fill="#18191c" />
+          <ellipse cx="114" cy="166" rx="18" ry="12" fill="#141518" />
+          <ellipse cx="305" cy="166" rx="16" ry="11" fill="#141518" />
 
-          {/* Monocoque Force Traveller High-Roof Body Silhouette */}
+          {/* Black Metal Roof Luggage Basket Rack with 4 Rain-Gutter Clamps */}
+          <path d="M52 13 H240 L244 27 H49 Z" stroke="#22252a" strokeWidth="2.4" strokeLinejoin="round" />
+          <line x1="51" y1="20" x2="242" y2="20" stroke="#363a40" strokeWidth="1.5" />
+          <line x1="80" y1="13" x2="80" y2="27" stroke="#2b2e33" strokeWidth="1.4" />
+          <line x1="114" y1="13" x2="114" y2="27" stroke="#2b2e33" strokeWidth="1.4" />
+          <line x1="148" y1="13" x2="148" y2="27" stroke="#2b2e33" strokeWidth="1.4" />
+          <line x1="182" y1="13" x2="182" y2="27" stroke="#2b2e33" strokeWidth="1.4" />
+          <line x1="214" y1="13" x2="214" y2="27" stroke="#2b2e33" strokeWidth="1.4" />
+          {/* 4 Heavy Clamp Legs Sitting Cleanly on Roof Gutter */}
+          {[70, 118, 174, 232].map((cx) => (
+            <g key={cx}>
+              <rect x={cx - 1.8} y="27" width="3.6" height="12" fill="#23262b" />
+              <circle cx={cx} cy="39" r="3.4" fill="#17191d" stroke="#52565e" strokeWidth="0.7" />
+            </g>
+          ))}
+
+          {/* Silver Metallic Side Entry Footstep Behind Front Wheel */}
+          <rect x="266" y="158" width="22" height="9" rx="1.2" fill="#d4d7dc" stroke="#5c6168" strokeWidth="1" />
+          <rect x="268" y="160" width="18" height="3.5" fill="#70757c" />
+
+          {/* Main Crisp Ivory-White High-Roof Force Traveller Body Shell */}
           <path
-            d="M21 120 L23 36 C24 25 31 22 44 22 H242 C264 22 280 28 292 42 L318 72 C332 76 344 82 348 92 L352 114 C353 121 348 126 338 126 H321 C319 108 308 97 294 97 C280 97 269 108 267 126 H115 C113 108 102 97 88 97 C74 97 63 108 61 126 H27 C22 126 21 124 21 120 Z"
-            fill="url(#travBodyGrad)"
-            stroke="#4c4034"
-            strokeWidth="1.7"
+            d="M27 161 L23 155 V122 L25 46 Q25 38 33 38 H266 C289 38 300 41 307 51 L334 102 L364 105 Q372 107 374 116 L375 154 Q375 162 366 163 H351 C349 144 338 131 324 131 C309 131 298 144 296 163 H124 C122 144 111 131 96 131 C81 131 70 144 68 163 H27 Z"
+            fill="url(#ftBodyWhite)"
+            stroke="#b5b0a6"
+            strokeWidth="1"
           />
 
-          {/* Aerodynamic Saffron-Orange Traveller Flank Swoosh & Livery */}
-          <path
-            d="M22 72 Q98 62 178 88 T272 78 L272 118 H21 Z"
-            fill="url(#travOrangeWave)"
-            opacity="0.94"
-          />
-          <path
-            d="M21 89 Q110 108 192 86 T272 95 L272 121 H21 Z"
-            fill="#0d0b09"
-          />
-          {/* Rear-top corner accent swoosh */}
-          <path d="M22 36 C23 26 30 23 42 23 H80 Q52 25 22 46 Z" fill="#f5821f" opacity="0.88" />
+          {/* Roof Rain Gutter Crease & Lower Body Sculpting Line */}
+          <path d="M26 42 H288" stroke="#c3beb4" strokeWidth="1.2" />
+          <line x1="27" y1="150" x2="69" y2="150" stroke="#c8c3b9" strokeWidth="0.9" />
+          <line x1="123" y1="150" x2="297" y2="150" stroke="#c8c3b9" strokeWidth="0.9" />
 
-          {/* Iconic Force Traveller Continuous Smoked Glass Window Band (3 Rear Bays) */}
-          <rect
-            x="33"
-            y="36"
-            width="202"
-            height="28"
-            rx="4"
-            fill="url(#travGlassGrad)"
-            stroke="#594d40"
-            strokeWidth="1.2"
-          />
-          {/* Window Bay Pillars */}
-          <rect x="98" y="36" width="4" height="28" fill="#231d17" />
-          <rect x="166" y="36" width="4" height="28" fill="#231d17" />
-          {/* Sliding Door Seam Line */}
-          <line x1="168" y1="35" x2="168" y2="122" stroke="#372e26" strokeWidth="1.1" />
-          <line x1="238" y1="35" x2="238" y2="123" stroke="#372e26" strokeWidth="1.2" />
+          {/* Upper Charcoal-Slate Horizontal Band */}
+          <rect x="33" y="100" width="222" height="8" fill="#5a5e63" />
 
-          {/* Force Traveller Stepped Front Door Glass + Raked Panoramic Windshield */}
-          <path
-            d="M244 37 H278 C286 37 293 41 299 49 L314 68 H244 V37 Z"
-            fill="url(#travGlassGrad)"
-            stroke="#615446"
-            strokeWidth="1.2"
-          />
-          {/* Signature Dipped Forward Sightline Window Edge */}
-          <path d="M244 68 L280 68 L294 74 L314 74 L314 68" fill="#13100e" stroke="#4f4338" strokeWidth="1" />
-          <line x1="286" y1="39" x2="286" y2="68" stroke="#2c241d" strokeWidth="2" />
-
-          {/* KARYASTHAN Sunstrip Visor Banner atop Windshield */}
-          <path d="M245 37 H280 L287 43 H245 Z" fill="#f5efe3" />
+          {/* Vivid Saffron-Orange Livery Stripe + Vertical Door-Post Accent + Clean White KARYASTHAN Center Box */}
+          <rect x="33" y="111" width="69" height="19" fill="#ea5f07" />
+          <rect x="200" y="111" width="55" height="19" fill="#ea5f07" />
+          <rect x="249" y="51" width="6" height="79" fill="#ea5f07" />
+          {/* Inset White Livery Panel Reading Bold KARYASTHAN */}
+          <rect x="102" y="111" width="98" height="19" fill="#f7f5f0" />
           <text
-            x="265"
-            y="41.8"
+            x="151"
+            y="125"
             textAnchor="middle"
-            fill="#14110e"
-            fontFamily="Fraunces, Georgia, serif"
+            fill="#141312"
+            fontFamily="Inter, Arial Black, sans-serif"
             fontWeight="900"
-            fontSize="4.6"
-            letterSpacing="0.7"
+            fontSize="12.2"
+            letterSpacing="0.45"
           >
             KARYASTHAN
           </text>
-          {/* Windshield glass reflection highlight */}
-          <path d="M294 49 L304 64" stroke="rgba(255,245,220,0.22)" strokeWidth="2.2" strokeLinecap="round" />
 
-          {/* Force Traveller Vertical ORVM Mirror with Orange Brand Dot */}
-          <path d="M300 50 L309 48 M302 63 L309 61" stroke="#7d6e5e" strokeWidth="1.3" strokeLinecap="round" />
-          <rect x="307" y="47" width="8.5" height="15" rx="2.5" fill="#120f0d" stroke="#8b7a68" strokeWidth="1" />
-          <circle cx="311.2" cy="54.5" r="2.4" fill="#f5821f" />
+          {/* Signature Golden-Yellow Bottom Pinstripe Running Rear to Nose */}
+          <path d="M33 133 H268 L280 135 H370 V138 H279 L268 136 H33 Z" fill="#e5a919" />
 
-          {/* Karyasthan Gold Malayalam & White Events Title Centered Clear of Wheel Arches */}
+          {/* Vertical Panel Seams & Cab Door Outline */}
+          <line x1="164" y1="43" x2="164" y2="159" stroke="#bab5ac" strokeWidth="0.9" />
+          <path
+            d="M256 44 H295 L322 101 L322 132 L299 138 L294 159 H256 Z"
+            stroke="#9a958c"
+            strokeWidth="1.1"
+            fill="none"
+          />
+          <rect x="259" y="104" width="11" height="3.2" rx="1.3" fill="#202226" />
+          <rect x="61" y="118" width="8" height="4.5" rx="1" fill="#26282c" />
+
+          {/* Rear Compact Passenger Window */}
+          <rect x="40" y="51" width="29" height="43" rx="4" fill="#181a1d" />
+          <rect x="42.5" y="53.5" width="24" height="38" rx="2.5" fill="url(#ftGlass)" />
+          <path d="M47 91 C48 80 56 80 57 91 Z" fill="#464b52" opacity="0.65" />
+
+          {/* Wide Central-Rear Twin Sliding Passenger Window */}
+          <rect x="73" y="51" width="88" height="43" rx="4" fill="#181a1d" />
+          <rect x="75.5" y="53.5" width="83" height="38" rx="2.5" fill="url(#ftGlass)" />
+          <path d="M84 91 C85 80 94 80 95 91 Z" fill="#464b52" opacity="0.65" />
+          <path d="M124 91 C125 80 134 80 135 91 Z" fill="#464b52" opacity="0.65" />
+          <rect x="115" y="53" width="3.5" height="39" fill="#5b6068" />
+          <circle cx="154" cy="72" r="1.4" fill="#0d0e10" />
+
+          {/* Wide Front Passenger Sliding Window */}
+          <rect x="169" y="51" width="77" height="43" rx="4" fill="#181a1d" />
+          <rect x="171.5" y="53.5" width="72" height="38" rx="2.5" fill="url(#ftGlass)" />
+          <path d="M206 91 C207 80 216 80 217 91 Z" fill="#464b52" opacity="0.65" />
+          <rect x="206" y="53" width="3.5" height="39" fill="#5b6068" />
+          <circle cx="176" cy="72" r="1.4" fill="#0d0e10" />
+
+          {/* Front Driver Door Window with Wing Vent Triangle & Tall Side Mirror */}
+          <path d="M261 50 H292 L310 94 H261 Z" fill="#181a1d" />
+          <path d="M263.5 52.5 H290.5 L306.5 91.5 H263.5 Z" fill="url(#ftGlass)" />
+          <line x1="291" y1="51" x2="291" y2="93" stroke="#181a1d" strokeWidth="2.8" />
+          <path d="M294 56 L301 76" stroke="rgba(255,255,255,0.22)" strokeWidth="2" strokeLinecap="round" />
+
+          {/* Raked Front Windshield Glass Edge */}
+          <path d="M303 50 L328 100 L333 101 L306 50 Z" fill="#32373e" stroke="#17191c" strokeWidth="0.9" />
+
+          {/* Dual-Arm Tall Black Traveller ORVM Side Mirror */}
+          <path d="M305 79 L314 78 M306 92 L314 91" stroke="#2b2e33" strokeWidth="1.6" />
+          <rect x="311" y="74" width="8.5" height="22" rx="3" fill="#1c1e21" stroke="#4f545c" strokeWidth="0.8" />
+
+          {/* Front Hood Air Scoop Vents & TRAVELLER Emblem */}
+          <rect x="342" y="114" width="12" height="5" rx="1" fill="#8b9096" opacity="0.55" />
           <text
-            x="184"
-            y="90"
+            x="337"
+            y="112"
             textAnchor="middle"
-            fill="#f7dc1b"
-            fontFamily="Manjari, Noto Sans Malayalam, sans-serif"
-            fontWeight="700"
-            fontSize="17"
-          >
-            കാര്യസ്ഥൻ
-          </text>
-          <text
-            x="184"
-            y="102"
-            textAnchor="middle"
-            fill="#f5efe3"
-            fontFamily="DM Mono, monospace"
-            fontWeight="600"
-            fontSize="6.2"
-            letterSpacing="1.15"
-          >
-            EVENTS &amp; CATERERS
-          </text>
-
-          {/* Yellow Commercial Plate Badge Centered Between Wheels */}
-          <rect x="158" y="109" width="52" height="10" rx="1.8" fill="#f59e0b" stroke="#fde68a" strokeWidth="0.6" />
-          <text
-            x="184"
-            y="116.5"
-            textAnchor="middle"
-            fill="#120e0a"
+            fill="#34383e"
             fontFamily="DM Mono, monospace"
             fontWeight="700"
-            fontSize="6.1"
-            letterSpacing="0.5"
-          >
-            KL07CR1828
-          </text>
-
-          {/* Door Handles & Traveller Badge */}
-          <rect x="176" y="76" width="8" height="2.8" rx="1.4" fill="#6b5e50" />
-          <rect x="246" y="79" width="8" height="2.8" rx="1.4" fill="#6b5e50" />
-          <text
-            x="333"
-            y="84"
-            textAnchor="end"
-            fill="#d9cebd"
-            fontFamily="DM Mono, monospace"
-            fontWeight="700"
-            fontSize="5.2"
-            letterSpacing="0.8"
+            fontSize="4.6"
+            letterSpacing="0.4"
           >
             TRAVELLER
           </text>
 
-          {/* Sculpted Force Traveller Front Nose Grille, Swept Headlamp & Aero Chin Bumper */}
-          <path
-            d="M337 91 L347 93 L349 104 L336 105 Z"
-            fill="#fff8d6"
-            stroke="#f59e0b"
-            strokeWidth="1"
-          />
-          <rect x="331" y="109" width="22" height="12" rx="2.5" fill="#1e1915" stroke="#473c32" strokeWidth="0.9" />
-          <line x1="334" y1="113" x2="349" y2="113" stroke="#5b4e42" strokeWidth="1" />
-          <line x1="334" y1="117" x2="349" y2="117" stroke="#5b4e42" strokeWidth="1" />
-          {/* Rear Traveller LED Taillight + Mudflaps */}
-          <rect x="19" y="84" width="4.5" height="20" rx="1.5" fill="#dc2626" />
-          <rect x="17" y="114" width="14" height="7" rx="2" fill="#231e1a" />
-          <path d="M55 126 L58 134 L63 134 L61 126 Z" fill="#181410" />
-          <path d="M261 126 L264 134 L269 134 L267 126 Z" fill="#181410" />
+          {/* Front Square Clear Force Traveller Headlamp & Corner Turn Signal */}
+          <path d="M360 116 L373 118 L374 132 L359 131 Z" fill="#f7f5eb" stroke="#9aa0a6" strokeWidth="1" />
+          <rect x="357" y="124" width="4" height="7" rx="1" fill="#f59e0b" />
 
-          {/* Deep Wheel Well Arches & Body Skirt Trim */}
-          <path d="M61 126 A27 27 0 0 1 115 126 Z" fill="#0b0908" />
-          <path d="M267 126 A27 27 0 0 1 321 126 Z" fill="#0b0908" />
-          <line x1="116" y1="121" x2="266" y2="121" stroke="#3d342b" strokeWidth="1.2" />
+          {/* Matte Black Front & Rear Wraparound Bumpers + Rear Step + Ruby Taillight */}
+          <path
+            d="M324 138 H374 L375 156 Q375 163 366 164 H350 C347 146 337 139 324 138 Z"
+            fill="url(#ftBumperDark)"
+          />
+          <line x1="333" y1="145" x2="374" y2="145" stroke="#c8cdd4" strokeWidth="1.4" />
+          <rect x="23" y="113" width="5" height="27" rx="1.5" fill="#b91c1c" stroke="#450a0a" strokeWidth="0.6" />
+          <rect x="20" y="140" width="16" height="22" rx="2" fill="#1a1c1e" />
+          <rect x="9" y="156" width="15" height="4" rx="1" fill="#2b2e33" />
+
+          {/* Sculpted Flared Black Wheel Wells */}
+          <path d="M64 163 A32 32 0 0 1 128 163 Z" fill="#0b0908" />
+          <path d="M292 163 A32 32 0 0 1 356 163 Z" fill="#0b0908" />
         </svg>
 
-        {/* Balanced Force Traveller Commercial Alloy Wheels */}
-        <div ref={wheelBackRef} className="eeco-wheel" style={{ left: '23.2%', top: '80%' }}>
+        {/* Authentic Force Traveller 5-Lug Silver/Grey Dish Wheels */}
+        <div ref={wheelBackRef} className="eeco-wheel" style={{ left: '24%', top: '80.5%' }}>
           <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="47" fill="#14110e" stroke="#3b342c" strokeWidth="6" />
-            <circle cx="50" cy="50" r="28" fill="#d8ccba" />
-            <circle cx="50" cy="50" r="21" fill="#8b7f70" />
-            <g fill="#1c1814">
-              <circle cx="50" cy="50" r="6.5" />
-              <circle cx="50" cy="30" r="4.2" />
-              <circle cx="69" cy="44" r="4.2" />
-              <circle cx="62" cy="66" r="4.2" />
-              <circle cx="38" cy="66" r="4.2" />
-              <circle cx="31" cy="44" r="4.2" />
+            <circle cx="50" cy="50" r="47" fill="#17191c" stroke="#36393f" strokeWidth="4.5" />
+            <circle cx="50" cy="50" r="33" fill="#d5d8dc" stroke="#a6abb2" strokeWidth="1.5" />
+            <circle cx="50" cy="50" r="24" fill="#9ea3aa" />
+            <g fill="#26282b">
+              <circle cx="50" cy="50" r="7.5" />
+              <circle cx="50" cy="31" r="3.8" />
+              <circle cx="68" cy="44" r="3.8" />
+              <circle cx="61" cy="65" r="3.8" />
+              <circle cx="39" cy="65" r="3.8" />
+              <circle cx="32" cy="44" r="3.8" />
             </g>
           </svg>
         </div>
 
-        <div ref={wheelFrontRef} className="eeco-wheel" style={{ left: '77.4%', top: '80%' }}>
+        <div ref={wheelFrontRef} className="eeco-wheel" style={{ left: '81%', top: '80.5%' }}>
           <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="47" fill="#14110e" stroke="#3b342c" strokeWidth="6" />
-            <circle cx="50" cy="50" r="28" fill="#d8ccba" />
-            <circle cx="50" cy="50" r="21" fill="#8b7f70" />
-            <g fill="#1c1814">
-              <circle cx="50" cy="50" r="6.5" />
-              <circle cx="50" cy="30" r="4.2" />
-              <circle cx="69" cy="44" r="4.2" />
-              <circle cx="62" cy="66" r="4.2" />
-              <circle cx="38" cy="66" r="4.2" />
-              <circle cx="31" cy="44" r="4.2" />
+            <circle cx="50" cy="50" r="47" fill="#17191c" stroke="#36393f" strokeWidth="4.5" />
+            <circle cx="50" cy="50" r="33" fill="#d5d8dc" stroke="#a6abb2" strokeWidth="1.5" />
+            <circle cx="50" cy="50" r="24" fill="#9ea3aa" />
+            <g fill="#26282b">
+              <circle cx="50" cy="50" r="7.5" />
+              <circle cx="50" cy="31" r="3.8" />
+              <circle cx="68" cy="44" r="3.8" />
+              <circle cx="61" cy="65" r="3.8" />
+              <circle cx="39" cy="65" r="3.8" />
+              <circle cx="32" cy="44" r="3.8" />
             </g>
           </svg>
         </div>
