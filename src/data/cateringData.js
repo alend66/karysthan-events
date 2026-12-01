@@ -203,8 +203,8 @@ export const EXECUTION_STANDARDS = [
   },
   {
     num: '02',
-    title: 'Branded Catering Fleet',
-    desc: 'Hot vessels travel sealed inside our Karyasthan Force Traveller catering fleet (KL 07 CR 1828) right to your venue.',
+    title: 'Insulated Venue Delivery',
+    desc: 'Hot vessels travel sealed in insulated food-grade carriers directly from our Avittathur kitchen right to your venue.',
   },
   {
     num: '03',

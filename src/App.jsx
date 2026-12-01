@@ -14,7 +14,6 @@ import GheeInterlude from './components/GheeInterlude';
 import FaqSection from './components/FaqSection';
 import ContactFooter from './components/ContactFooter';
 import BookingModal from './components/BookingModal';
-import DeliveryVanRoad from './components/DeliveryVanRoad';
 
 const SHORTLIST_STORAGE_KEY = 'karyasthan_shortlist_v1';
 
@@ -98,8 +97,6 @@ export default function App() {
       </main>
 
       <ContactFooter onOpenBooking={handleOpenBooking} />
-
-      <DeliveryVanRoad isModalOpen={bookingOpen || reelModalOpen} />
 
       <BookingModal
         isOpen={bookingOpen}
