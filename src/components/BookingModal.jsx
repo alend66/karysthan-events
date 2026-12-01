@@ -296,7 +296,7 @@ export default function BookingModal({
                 <option>Baptism Celebration</option>
                 <option>Engagement Ceremony</option>
                 <option>Housewarming Feast</option>
-                <option>Corporate Banquet</option>
+                <option>Corporate Gala</option>
               </select>
             </div>
 

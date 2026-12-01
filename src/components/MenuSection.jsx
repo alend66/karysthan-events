@@ -20,7 +20,7 @@ export default function MenuSection({
         <div className={`menu-head-row reveal ${visible ? 'is-visible' : ''}`}>
           <div>
             <div className="mono-eyebrow">
-              <span className="mono-accent">05</span> — THE MENU
+              <span className="mono-accent">02</span> — CATERING MENU · മെനു തിരഞ്ഞെടുക്കാം
             </div>
             <h2 className="section-title">
               Made for the <br />

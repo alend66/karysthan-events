@@ -15,7 +15,7 @@ export default function ContactFooter({ onOpenBooking }) {
       <div className="container">
         <div className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="mono-eyebrow">
-            <span className="mono-accent">08</span> — VISIT &amp; BOOKING
+            <span className="mono-accent">07</span> — CONSULTATION &amp; BOOKING · ബന്ധപ്പെടുക
           </div>
 
           <h2 className="section-title" style={{ maxWidth: 820 }}>
@@ -23,13 +23,13 @@ export default function ContactFooter({ onOpenBooking }) {
           </h2>
         </div>
 
-        {/* 4-COLUMN EDITORIAL HIGHLIGHTS WITH VERTICAL DIVIDERS & TABULAR NUMS */}
+        {/* 4-COLUMN FACTUAL CAPABILITY HIGHLIGHTS */}
         <div className="stats-strip">
           <div className={`stat-cell reveal ${visible ? 'is-visible' : ''}`}>
             <div className="stat-val tabular-nums">
-              100<span className="stat-unit">%</span>
+              50–5K<span className="stat-unit"> guests</span>
             </div>
-            <div className="stat-label">BESPOKE MENUS &amp; DECOR</div>
+            <div className="stat-label">INTIMATE TO GRAND EVENTS</div>
           </div>
 
           <div
@@ -37,9 +37,9 @@ export default function ContactFooter({ onOpenBooking }) {
             style={{ '--reveal-delay': '70ms' }}
           >
             <div className="stat-val tabular-nums">
-              11<span className="stat-unit"> flavours</span>
+              4<span className="stat-unit"> pillars</span>
             </div>
-            <div className="stat-label">SIGNATURE KERALA MASALA</div>
+            <div className="stat-label">WEDDINGS · PRIVATE · DECOR · CORP</div>
           </div>
 
           <div
@@ -47,9 +47,9 @@ export default function ContactFooter({ onOpenBooking }) {
             style={{ '--reveal-delay': '140ms' }}
           >
             <div className="stat-val tabular-nums">
-              6<span className="stat-unit">+</span>
+              Veg &amp; <span className="stat-unit">Non-Veg</span>
             </div>
-            <div className="stat-label">LIVE VENUE COUNTERS</div>
+            <div className="stat-label">SEPARATE PREP &amp; COUNTERS</div>
           </div>
 
           <div
@@ -57,9 +57,9 @@ export default function ContactFooter({ onOpenBooking }) {
             style={{ '--reveal-delay': '210ms' }}
           >
             <div className="stat-val tabular-nums">
-              50–5K<span className="stat-unit"> guests</span>
+              100<span className="stat-unit">% bespoke</span>
             </div>
-            <div className="stat-label">INTIMATE TO GRAND FEASTS</div>
+            <div className="stat-label">AVITTATHUR KITCHEN TASTINGS</div>
           </div>
         </div>
 
@@ -278,10 +278,10 @@ export default function ContactFooter({ onOpenBooking }) {
           <div>
             <div className="footer-col-title">EXPLORE</div>
             <div className="footer-col-body">
-              <a href="#top">The Feast ↗</a>
-              <a href="#reels">Celebration Reels ↗</a>
+              <a href="#services">Services &amp; Stage Decor ↗</a>
               <a href="#menu">Full Catering Menu ↗</a>
-              <a href="#packages">Signature Packages ↗</a>
+              <a href="#packages">Event Packages ↗</a>
+              <a href="#videos">Event Videos &amp; Reviews ↗</a>
               <a href="#faq">Common Questions ↗</a>
             </div>
           </div>

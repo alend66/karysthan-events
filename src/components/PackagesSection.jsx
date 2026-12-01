@@ -3,8 +3,24 @@ import { Check, MessageCircle, Sparkles } from 'lucide-react';
 import { BRAND, EVENT_PACKAGES } from '../data/cateringData';
 import { useReveal } from '../hooks/useReveal';
 
-export default function PackagesSection({ onConfigurePackage }) {
-  const [sectionRef, visible] = useReveal(0.08);
+const INTENT_FILTERS = [
+  { id: 'all', label: 'ALL PACKAGES', count: '04' },
+  { id: 'wedding', label: 'WEDDINGS & DECOR', count: '02' },
+  { id: 'private', label: 'PRIVATE & SADHYA', count: '02' },
+  { id: 'corporate', label: 'CORPORATE & GALA', count: '01' },
+];
+
+export default function PackagesSection({
+  activeIntent = 'all',
+  onChangeIntent,
+  onConfigurePackage,
+}) {
+  const [sectionRef, visible] = useReveal(0.06);
+
+  const packages =
+    activeIntent === 'all'
+      ? EVENT_PACKAGES
+      : EVENT_PACKAGES.filter((pkg) => pkg.intents?.includes(activeIntent));
 
   return (
     <section id="packages" ref={sectionRef} className="packages-section">
@@ -12,22 +28,39 @@ export default function PackagesSection({ onConfigurePackage }) {
         <div className={`menu-head-row reveal ${visible ? 'is-visible' : ''}`}>
           <div>
             <div className="mono-eyebrow">
-              <span className="mono-accent">06</span> — SIGNATURE PACKAGES
+              <span className="mono-accent">03</span> — SIGNATURE PACKAGES · പാക്കേജുകൾ
             </div>
             <h2 className="section-title">
-              Curated for every <br />
-              <span className="editorial-italic">milestone.</span>
+              Clear packages for <br />
+              <span className="editorial-italic">every celebration.</span>
             </h2>
           </div>
 
           <p className="reels-sub">
-            Three Kerala celebration menus — Custom Per-Plate Quote · Zero Hidden Costs ·
-            Pre-Event Tasting available at our Avittathur kitchen.
+            Four customizable Kerala event menus with per-plate quotes, zero hidden costs, and
+            pre-booking tastings at our Avittathur base kitchen.
           </p>
         </div>
 
-        <div className="packages-grid">
-          {EVENT_PACKAGES.map((pkg, idx) => {
+        {/* 3-WAY INTENT FILTER BAR */}
+        <div className="menu-tabs" role="tablist" aria-label="Filter catering packages by occasion">
+          {INTENT_FILTERS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeIntent === tab.id}
+              className={`menu-tab-btn ${activeIntent === tab.id ? 'active' : ''}`}
+              onClick={() => onChangeIntent?.(tab.id)}
+            >
+              <span>{tab.label}</span>
+              <span className="menu-tab-count">{tab.count}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="packages-grid two-col-grid">
+          {packages.map((pkg, idx) => {
             const waUrl = `https://wa.me/${BRAND.leadContact.whatsappNumber}?text=${encodeURIComponent(
               pkg.whatsappPrefill
             )}`;
@@ -38,7 +71,7 @@ export default function PackagesSection({ onConfigurePackage }) {
                 className={`package-card ${pkg.featured ? 'featured' : ''} reveal ${
                   visible ? 'is-visible' : ''
                 }`}
-                style={{ '--reveal-delay': `${idx * 95}ms` }}
+                style={{ '--reveal-delay': `${idx * 75}ms` }}
               >
                 <div className="package-top-row">
                   <span className="package-num">{pkg.num}</span>

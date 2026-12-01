@@ -33,6 +33,7 @@ export const SERVICE_AREAS = [
   'Aluva',
   'Perumbavoor',
   'Kochi',
+  'Palakkad',
 ];
 
 export const HERO_DISHES = [
@@ -195,6 +196,97 @@ export const PROCESS_STEPS = [
   },
 ];
 
+export const EVENT_SERVICES = [
+  {
+    id: 'weddings-receptions',
+    num: '01',
+    intent: 'wedding',
+    title: 'Weddings & Receptions',
+    malayalam: 'വിവാഹങ്ങളും റിസപ്ഷനുകളും',
+    capacity: '300 – 5,000+ GUESTS',
+    summary:
+      'Complete wedding day hospitality from traditional Kerala Sadhya and Malabar Dum Biriyani to live Charcoal Tandoori, counters, and uniformed service captains.',
+    deliverables: [
+      'Traditional 26-dish Vazhayila Sadhya & grand reception buffets',
+      'Live Tandoori, Porotta Tawa, Pizza, Momos & Exotic Herbal Tea bars',
+      'Coordinated service captains for smooth multi-batch seating',
+    ],
+    ctaLabel: 'Plan Wedding Catering',
+    modalPreset: {
+      packageName: 'The Royal Wedding Banquet',
+      eventType: 'Wedding Reception',
+      guests: '500 - 1,000',
+      addons: ['Charcoal Tandoori', 'Exotic Herbal Tea Bar'],
+    },
+  },
+  {
+    id: 'private-baptisms',
+    num: '02',
+    intent: 'private',
+    title: 'Baptisms, Betrothals & Private Functions',
+    malayalam: 'മാമ്മോദീസ, മനസ്സമ്മതം & സ്വകാര്യ ആഘോഷങ്ങൾ',
+    capacity: '50 – 400 GUESTS',
+    summary:
+      'Tailored home, courtyard, and parish-hall menus for baptisms, engagements, housewarmings, and family get-togethers with end-to-end table service.',
+    deliverables: [
+      'Heritage Duck Mappas, Appam, Beef Fry & Malabar Dum Biriyani',
+      'Separate pure-veg Sadhya & custom non-veg buffet counters',
+      'Full delivery, hot chaffing setup, serving staff & post-event cleanup',
+    ],
+    ctaLabel: 'Plan Family Celebration',
+    modalPreset: {
+      packageName: 'Baptism & Housewarming Feast',
+      eventType: 'Baptism Celebration',
+      guests: '150 - 300',
+      addons: ['Exotic Herbal Tea Bar'],
+    },
+  },
+  {
+    id: 'stage-decor',
+    num: '03',
+    intent: 'wedding',
+    title: 'Floral Stage Decor & Venue Styling',
+    malayalam: 'ഫ്ലോറൽ സ്റ്റേജ് ഡെക്കർ & വേദി അലങ്കാരം',
+    capacity: 'SINGLE-WINDOW EXECUTION',
+    summary:
+      'Custom fresh-flower wedding mandapams, baptism backdrops, entrance arches, ambient lighting, and luxury marble buffet islands handled by our own team.',
+    deliverables: [
+      'Custom wedding stages, church/hall backdrops & floral arches',
+      'Warm chandelier lighting & coordinated buffet counter styling',
+      'Seamless coordination alongside your catering schedule',
+    ],
+    ctaLabel: 'Inquire Stage Decor + Food',
+    modalPreset: {
+      packageName: 'Floral Stage Decor & Catering Bundle',
+      eventType: 'Wedding Reception',
+      guests: '300 - 500',
+      addons: ['Floral Stage Decor'],
+    },
+  },
+  {
+    id: 'corporate-events',
+    num: '04',
+    intent: 'corporate',
+    title: 'Corporate Galas & Institutional Catering',
+    malayalam: 'കോർപ്പറേറ്റ് & സ്ഥാപന വിരുന്നുകൾ',
+    capacity: '50 – 2,000+ GUESTS',
+    summary:
+      'Punctual executive dining for conferences, launches, institutional galas, and office celebrations across Thrissur, Kochi, and Palakkad.',
+    deliverables: [
+      'Executive multi-cuisine buffets, working lunches & packed meal boxes',
+      'Live artisanal tea, coffee & snack break stations for seminars',
+      'Disciplined uniformed stewards & transparent itemized formal billing',
+    ],
+    ctaLabel: 'Request Corporate Proposal',
+    modalPreset: {
+      packageName: 'Corporate & Institutional Gala',
+      eventType: 'Corporate Gala',
+      guests: '150 - 300',
+      addons: ['Exotic Herbal Tea Bar', 'Corporate Buffet & GST Billing'],
+    },
+  },
+];
+
 export const EXECUTION_STANDARDS = [
   {
     num: '01',
@@ -203,18 +295,18 @@ export const EXECUTION_STANDARDS = [
   },
   {
     num: '02',
-    title: 'Insulated Venue Delivery',
-    desc: 'Hot vessels travel sealed in insulated food-grade carriers directly from our Avittathur kitchen right to your venue.',
+    title: 'Separate Veg & Non-Veg Prep',
+    desc: 'Dedicated kitchen stations, vessels, and serving counters ensure strict separation for pure-veg Sadhya and non-veg spreads.',
   },
   {
     num: '03',
-    title: 'Uniformed Service Captains',
-    desc: 'Trained, uniformed teams manage multi-batch Sadhya sittings, live counters, and floral stage coordination.',
+    title: 'Insulated Delivery & Service Captains',
+    desc: 'Hot vessels travel sealed from Avittathur directly to your venue with uniformed captains managing every sitting.',
   },
   {
     num: '04',
-    title: 'Tastings & Clear Quotes',
-    desc: 'Sample dishes at our Avittathur kitchen prior to booking, backed by transparent, itemized per-plate quotes.',
+    title: 'Kitchen Tastings & Clear Quotes',
+    desc: 'Taste dishes at our Avittathur kitchen prior to booking, backed by itemized, transparent per-plate pricing.',
   },
 ];
 
@@ -548,12 +640,13 @@ export const EVENT_PACKAGES = [
   {
     id: 'traditional-sadhya',
     num: '01',
+    intents: ['private', 'wedding'],
     tier: 'HERITAGE · 150 TO 2,000+ GUESTS',
     title: 'Traditional Sadhya & Engagement',
     malayalam: 'പരമ്പരാഗത സദ്യ & നിശ്ചയം',
     idealFor: 'Kalyana Sadhya · Temple Weddings · Engagements · Manasammatham',
     summary:
-      'Traditional vazhayila Sadhya cooked in brass urulis from before dawn in Avittathur — served on time, batch after batch, the way your family expects.',
+      'Traditional vazhayila Sadhya cooked in brass urulis from before dawn in Avittathur — served hot on time, batch after batch.',
     highlights: [
       'Welcome Counter: Spiced Sambharam, Tender Coconut or Fresh Lime Coolers',
       'Grand 26-Dish Vazhayila Sadhya with Parippu, Nadan Ghee, Sambar & Avial',
@@ -575,19 +668,20 @@ export const EVENT_PACKAGES = [
   {
     id: 'royal-wedding',
     num: '02',
+    intents: ['wedding'],
     tier: 'FLAGSHIP · 300 TO 5,000+ GUESTS',
     title: 'The Royal Wedding Banquet',
     malayalam: 'റോയൽ വിവാഹ വിരുന്ന്',
     idealFor: 'Grand Weddings · Receptions · Madhuramveppu',
     summary:
-      'Our flagship full-scale Kerala wedding feast — pairing live Charcoal Tandoori, copper-sealed Malabar Dum, Avittathur Duck Mappas, and optional floral stage artistry.',
+      'Our flagship full-scale Kerala wedding feast — pairing live Charcoal Tandoori, copper-sealed Malabar Dum, Duck Mappas, and floral stage artistry.',
     highlights: [
       'Welcome Fresh Mojito Bar & Glowing Artisanal Exotic Herbal Tea Counter',
       'Live Venue Counters: Charcoal Tandoori, Wood-Fired Pizza, Steamed Momos & Porotta Tawa',
       'Signature Mains: Malabar Dum Biriyani, Duck Mappas, Nadan Beef Fry & Stuffed Roast Fish',
-      'Illuminated Luxury Salad & Stone-Mortar Chammanthi Island',
+      'Luxury Fresh Salad Counter & Stone-Mortar Chammanthi Island',
       'Royal Finale: Rose-Gold Palada Payasam, Warm Carrot Halwa & Ice Cream',
-      'Single-Window Bundle Available: Floral Wedding Stage Decor & Grand Entry',
+      'Optional Single-Window Bundle: Floral Wedding Stage Decor & Grand Entry',
     ],
     featured: true,
     ctaLabel: 'GET WEDDING QUOTE',
@@ -603,6 +697,7 @@ export const EVENT_PACKAGES = [
   {
     id: 'baptism-housewarming',
     num: '03',
+    intents: ['private'],
     tier: 'INTIMATE · 50 TO 300 GUESTS',
     title: 'Baptism & Housewarming Feast',
     malayalam: 'മാമോദീസ & ഗൃഹപ്രവേശം',
@@ -628,6 +723,34 @@ export const EVENT_PACKAGES = [
     whatsappPrefill:
       'Hello Karyasthan Events & Caterers, I would like a per-plate quote for the Baptism & Housewarming Feast package.',
   },
+  {
+    id: 'corporate-gala',
+    num: '04',
+    intents: ['corporate'],
+    tier: 'CORPORATE · 50 TO 2,000+ GUESTS',
+    title: 'Corporate & Institutional Gala',
+    malayalam: 'കോർപ്പറേറ്റ് & എക്സിക്യൂട്ടീവ് ഹോസ്പിറ്റാലിറ്റി',
+    idealFor: 'Conferences · Launches · Executive Buffets · Annual Meets',
+    summary:
+      'Punctual corporate dining across Thrissur, Kochi, and Palakkad — multi-cuisine executive buffets, break refreshments, formal serviceware, and itemized GST billing.',
+    highlights: [
+      'Punctual Pre-Scheduled Buffet Setup for Summits, Seminars & Townhalls',
+      'Multi-Cuisine Executive Lunch: Kerala Specials, North Indian Tandoor & Chinese',
+      'Artisanal Tea, Coffee & High-Tea Refreshment Counters Between Sessions',
+      'Strict Hygiene Compliance, Formal Uniformed Stewards & Clean Breakdown',
+      'Dedicated Account Coordinator & Formal Itemized Quotation / Billing',
+    ],
+    featured: false,
+    ctaLabel: 'GET CORPORATE PROPOSAL',
+    modalPreset: {
+      packageName: 'Corporate & Institutional Gala',
+      eventType: 'Corporate Gala',
+      guests: '150 - 300',
+      addons: ['Exotic Herbal Tea Bar', 'Corporate Buffet & GST Billing'],
+    },
+    whatsappPrefill:
+      'Hello Karyasthan Events & Caterers, I would like a corporate catering proposal and quotation.',
+  },
 ];
 
 export const BOOKING_ADDONS = [
@@ -636,6 +759,7 @@ export const BOOKING_ADDONS = [
   'Live Pizza & Momos',
   'Charcoal Tandoori',
   '26-Dish Sadhya',
+  'Corporate Buffet & GST Billing',
   'Request Kitchen Tasting',
 ];
 
@@ -662,7 +786,7 @@ export const CLIENT_FAQS = [
     id: 'faq-areas',
     num: '04',
     q: 'Which locations across Kerala do you serve?',
-    a: 'Based in Irinjalakuda, Avittathur (with hubs across Avittathur–Urakam and Mala–Madathumpadi), we regularly cater across Thrissur, Chalakudy, Kodungallur, Mala, Angamaly, Aluva, Perumbavoor, and Kochi. Reach out with your venue for destination weddings elsewhere in Kerala.',
+    a: 'Based in Avittathur, Irinjalakuda (with hubs across Avittathur–Urakam and Mala–Madathumpadi), we regularly cater across Thrissur, Chalakudy, Kodungallur, Mala, Angamaly, Aluva, Perumbavoor, Kochi, and Palakkad. Reach out with your venue for weddings or corporate galas across Kerala.',
   },
   {
     id: 'faq-combo',

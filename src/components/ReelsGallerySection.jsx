@@ -7,10 +7,8 @@ const EVENT_VIDEOS = FEATURED_REELS.map((r, i) => ({
   ...r,
   category: 'EVENT',
   poster: i === 0 ? '/images/poster-showcase.jpg' : '/images/poster-wedding.jpg',
-  caption: i === 0 ? 'grand live counters in motion ✦' : 'royal wedding feast walkthrough ✦',
   posterTime: r.id === 'showcase' ? 6.2 : 2.8,
   isPortrait: false,
-  tilt: i === 0 ? '-2.1deg' : '1.8deg',
 }));
 
 const REVIEW_VIDEOS = CLIENT_STORY_REELS.map((s, i) => ({
@@ -22,20 +20,13 @@ const REVIEW_VIDEOS = CLIENT_STORY_REELS.map((s, i) => ({
       : i === 1
       ? '/images/poster-family.jpg'
       : '/images/poster-couple.jpg',
-  caption:
-    i === 0
-      ? 'happy baptism moments ✦'
-      : i === 1
-      ? 'wedding & floral stage craft ✦'
-      : 'celebrations remembered forever ✦',
   posterTime: 1.5,
   isPortrait: true,
-  tilt: i === 0 ? '-1.6deg' : i === 1 ? '2.2deg' : '-1.9deg',
 }));
 
 const ALL_VIDEOS = [...EVENT_VIDEOS, ...REVIEW_VIDEOS];
 
-function LazyPolaroidVideo({ src, poster, posterTime, shouldLoad, playing }) {
+function LazyVideoThumb({ src, poster, posterTime, shouldLoad, playing }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -68,7 +59,6 @@ export default function ReelsGallerySection({ onModalChange }) {
   const [nearViewport, setNearViewport] = useState(false);
   const [sectionRef, visible] = useReveal(0.06);
 
-  // Lazy-activate video metadata only when the user scrolls within 500px of the gallery
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -111,30 +101,29 @@ export default function ReelsGallerySection({ onModalChange }) {
 
   const getMediaWaLink = (video) =>
     `https://wa.me/${BRAND.leadContact.whatsappNumber}?text=${encodeURIComponent(
-      `Hello Karyasthan Events & Caterers, I watched "${video.title}" in your event films and would like to inquire for an upcoming celebration.`
+      `Hello Karyasthan Events & Caterers, I watched "${video.title}" and would like to inquire for an upcoming celebration.`
     )}`;
 
   return (
-    <section id="reels" ref={sectionRef} className="reels-section">
+    <section id="videos" ref={sectionRef} className="reels-section">
       <div className="container">
         <div className={`reels-header reveal ${visible ? 'is-visible' : ''}`}>
           <div>
             <div className="mono-eyebrow">
-              <span className="mono-accent">03</span> — REAL CELEBRATIONS · EVENT VIDEOS
+              <span className="mono-accent">04</span> — REAL EVENT VIDEOS &amp; REVIEWS · വീഡിയോകളും അഭിപ്രായങ്ങളും
             </div>
             <h2 className="section-title">
-              Celebrations on <span className="editorial-italic">film.</span>
+              Real weddings &amp; <span className="editorial-italic">family reviews.</span>
             </h2>
           </div>
 
           <p className="reels-sub">
-            Real weddings, baptisms, live counters, and family stories captured across
-            Irinjalakuda, Thrissur, and Angamaly — tap any video to watch.
+            Watch real events and verified host reviews from weddings and baptisms across
+            Irinjalakuda, Thrissur, and Angamaly — tap any card to play with sound.
           </p>
         </div>
 
-        {/* VIDEO FILTER TABS */}
-        <div className="menu-tabs" role="tablist" aria-label="Filter celebration videos">
+        <div className="menu-tabs" role="tablist" aria-label="Filter event videos and family reviews">
           <button
             type="button"
             role="tab"
@@ -166,23 +155,21 @@ export default function ReelsGallerySection({ onModalChange }) {
             onClick={() => setFilter('REVIEWS')}
           >
             <Users size={13} />
-            <span>CLIENT REVIEWS</span>
+            <span>FAMILY REVIEWS</span>
             <span className="menu-tab-count">0{REVIEW_VIDEOS.length}</span>
           </button>
         </div>
 
-        {/* TAPED POLAROID VIDEO REEL GRID */}
-        <div className="polaroid-grid">
+        {/* CLEAN SCANNABLE DARK VIDEO & TESTIMONIAL GRID */}
+        <div className="video-utility-grid">
           {items.map((item, idx) => (
-            <figure
+            <article
               key={item.id}
-              className={`polaroid-card reveal ${visible ? 'is-visible' : ''}`}
-              style={{ '--r': item.tilt, '--reveal-delay': `${(idx % 3) * 70}ms` }}
+              className={`video-utility-card reveal ${visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': `${(idx % 3) * 65}ms` }}
             >
-              <span className="polaroid-tape" aria-hidden="true" />
-
               <div
-                className={`polaroid-frame ${item.isPortrait ? 'is-portrait' : ''}`}
+                className={`video-utility-thumb ${item.isPortrait ? 'is-portrait' : ''}`}
                 onClick={() => setActiveVideo(item)}
                 onMouseEnter={() => setHoveredId(item.id)}
                 onMouseLeave={() => setHoveredId(null)}
@@ -191,7 +178,7 @@ export default function ReelsGallerySection({ onModalChange }) {
                 onKeyDown={(e) => e.key === 'Enter' && setActiveVideo(item)}
                 aria-label={`Play ${item.title}`}
               >
-                <LazyPolaroidVideo
+                <LazyVideoThumb
                   src={item.videoSrc}
                   poster={item.poster}
                   posterTime={item.posterTime}
@@ -201,22 +188,21 @@ export default function ReelsGallerySection({ onModalChange }) {
                 <div className="video-overlay-grad" />
                 <span className="video-tag-badge">{item.tag}</span>
                 <div className="video-play-fab story-play-fab">
-                  <Play size={22} fill="#090807" style={{ marginLeft: 3 }} />
+                  <Play size={20} fill="#090807" style={{ marginLeft: 3 }} />
                 </div>
                 {item.duration && <span className="story-duration">{item.duration}</span>}
               </div>
 
-              <figcaption className="polaroid-caption">
-                <span className="polaroid-hand">{item.caption}</span>
-                <span className="polaroid-meta-line">
-                  <MapPin size={11} color="#b46b1e" />
-                  <span>
-                    {item.title} · {item.location}
-                  </span>
-                </span>
-                {item.quote && <p className="polaroid-quote">{item.quote}</p>}
-              </figcaption>
-            </figure>
+              <div className="video-utility-body">
+                <div className="video-utility-loc">
+                  <MapPin size={12} color="#e8a838" />
+                  <span>{item.location}</span>
+                </div>
+                <h3 className="video-utility-title">{item.title}</h3>
+                {item.subtitle && <p className="video-utility-desc">{item.subtitle}</p>}
+                {item.quote && <p className="video-utility-quote">{item.quote}</p>}
+              </div>
+            </article>
           ))}
         </div>
       </div>

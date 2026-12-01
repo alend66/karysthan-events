@@ -3,13 +3,11 @@ import { Menu, X, Phone, Sparkles, MessageCircle } from 'lucide-react';
 import { BRAND } from '../data/cateringData';
 
 const NAV_ITEMS = [
-  { label: 'CRAFT', id: 'craft', href: '#craft' },
-  { label: 'REELS', id: 'reels', href: '#reels' },
-  { label: 'SPICES', id: 'spices', href: '#spices' },
+  { label: 'SERVICES', id: 'services', href: '#services' },
   { label: 'MENU', id: 'menu', href: '#menu' },
   { label: 'PACKAGES', id: 'packages', href: '#packages' },
+  { label: 'VIDEOS', id: 'videos', href: '#videos' },
   { label: 'FAQ', id: 'faq', href: '#faq' },
-  { label: 'CONTACT', id: 'contact', href: '#contact' },
 ];
 
 export default function Navbar({ shortlistCount, onOpenBooking }) {

@@ -2,15 +2,11 @@ import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroShowcase from './components/HeroShowcase';
 import ConciergeStrip from './components/ConciergeStrip';
-import MarqueeBand from './components/MarqueeBand';
-import ManifestoSection from './components/ManifestoSection';
-import ProcessSection from './components/ProcessSection';
-import HandiBreakSection from './components/HandiBreakSection';
-import ReelsGallerySection from './components/ReelsGallerySection';
-import SpicesSection from './components/SpicesSection';
+import ServicesSection from './components/ServicesSection';
 import MenuSection from './components/MenuSection';
 import PackagesSection from './components/PackagesSection';
-import GheeInterlude from './components/GheeInterlude';
+import ReelsGallerySection from './components/ReelsGallerySection';
+import WhyKaryasthanSection from './components/WhyKaryasthanSection';
 import FaqSection from './components/FaqSection';
 import ContactFooter from './components/ContactFooter';
 import BookingModal from './components/BookingModal';
@@ -19,6 +15,7 @@ const SHORTLIST_STORAGE_KEY = 'karyasthan_shortlist_v1';
 
 export default function App() {
   const [activeMenuCategory, setActiveMenuCategory] = useState('BIRIYANI & RICE');
+  const [activePackageIntent, setActivePackageIntent] = useState('all');
   const [shortlist, setShortlist] = useState(() => {
     try {
       const saved = window.localStorage.getItem(SHORTLIST_STORAGE_KEY);
@@ -30,7 +27,7 @@ export default function App() {
   });
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPreset, setBookingPreset] = useState(null);
-  const [reelModalOpen, setReelModalOpen] = useState(false);
+  const [, setReelModalOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -76,14 +73,13 @@ export default function App() {
       />
 
       <main>
-        <HeroShowcase onSelectMenuCategory={setActiveMenuCategory} />
+        <HeroShowcase
+          onSelectMenuCategory={setActiveMenuCategory}
+          onSelectIntent={setActivePackageIntent}
+          onOpenBooking={handleOpenBooking}
+        />
         <ConciergeStrip onBookTasting={handleBookTasting} />
-        <MarqueeBand />
-        <ManifestoSection />
-        <ProcessSection />
-        <HandiBreakSection />
-        <ReelsGallerySection onModalChange={setReelModalOpen} />
-        <SpicesSection />
+        <ServicesSection onSelectService={handleConfigurePackage} />
         <MenuSection
           activeCategory={activeMenuCategory}
           onChangeCategory={setActiveMenuCategory}
@@ -91,8 +87,13 @@ export default function App() {
           onToggleShortlist={toggleShortlist}
           onOpenBooking={handleOpenBooking}
         />
-        <PackagesSection onConfigurePackage={handleConfigurePackage} />
-        <GheeInterlude />
+        <PackagesSection
+          activeIntent={activePackageIntent}
+          onChangeIntent={setActivePackageIntent}
+          onConfigurePackage={handleConfigurePackage}
+        />
+        <ReelsGallerySection onModalChange={setReelModalOpen} />
+        <WhyKaryasthanSection />
         <FaqSection />
       </main>
 

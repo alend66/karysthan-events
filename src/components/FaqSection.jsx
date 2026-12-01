@@ -55,7 +55,7 @@ export default function FaqSection() {
         <div className={`faq-head-row reveal ${visible ? 'is-visible' : ''}`}>
           <div>
             <div className="mono-eyebrow">
-              <span className="mono-accent">07</span> — FREQUENTLY ASKED
+              <span className="mono-accent">06</span> — FREQUENTLY ASKED
             </div>
             <h2 className="section-title">
               Questions families <br />
