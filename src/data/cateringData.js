@@ -8,7 +8,6 @@ export const BRAND = {
   locationShort: 'Irinjalakuda, Avittathur',
   locationFull: 'Avittathur, Irinjalakuda · Thrissur, Kerala',
   branches: 'Avittathur – Urakam · Mala – Madathumpadi',
-  instagram: '@karyasthan_events',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Avittathur+Irinjalakuda+Thrissur+Kerala',
   leadContact: {
     name: 'Booking & Catering Desk',

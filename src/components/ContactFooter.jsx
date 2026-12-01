@@ -141,7 +141,7 @@ export default function ContactFooter({ onOpenBooking }) {
               </div>
             </div>
 
-            {/* Right Services & Instagram */}
+            {/* Right Services & WhatsApp Desk */}
             <div className="contact-info-group">
               <div>
                 <div className="mono-eyebrow">EVENTS &amp; SERVICES</div>
@@ -152,20 +152,21 @@ export default function ContactFooter({ onOpenBooking }) {
               </div>
 
               <div>
-                <div className="mono-eyebrow">INSTAGRAM</div>
+                <div className="mono-eyebrow">WHATSAPP DESK</div>
                 <a
-                  href="https://www.instagram.com/karyasthan_events/"
+                  href={directWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="contact-value-lg"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.35rem',
-                    color: 'var(--accent-gold)',
+                    gap: '0.45rem',
+                    color: '#4ade80',
                   }}
                 >
-                  <span>{BRAND.instagram}</span>
+                  <MessageCircle size={17} />
+                  <span>{BRAND.leadContact.phoneDisplay}</span>
                   <ArrowUpRight size={17} />
                 </a>
               </div>

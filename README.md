@@ -2,8 +2,7 @@
 
 > **"Make yours dreams happen"**  
 > 📍 **Irinjalakuda, Avittathur** · Thrissur, Kerala  
-> 📞 **Call & WhatsApp:** `+91 97472 08500` · Additional Contact: `+91 85474 8490`  
-> 📸 **Instagram:** `@karyasthan_events`
+> 📞 **Call & WhatsApp:** `+91 97472 08500` · Additional Contact: `+91 85474 8490`
 
 Luxury dark-editorial catering & events website built with **React 19 + Vite 6**, featuring:
 - Scroll-driven 7-dish hero showcase with studio-to-action visual morphing
