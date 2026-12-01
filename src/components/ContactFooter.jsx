@@ -1,29 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Phone, MapPin, ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
 import { BRAND, SERVICE_AREAS } from '../data/cateringData';
 import { useReveal } from '../hooks/useReveal';
 
-function getKeralaTime() {
-  try {
-    return new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    }).format(new Date());
-  } catch {
-    return 'Open Daily';
-  }
-}
-
 export default function ContactFooter({ onOpenBooking }) {
-  const [istTime, setIstTime] = useState(getKeralaTime);
   const [sectionRef, visible] = useReveal(0.08);
-
-  useEffect(() => {
-    const t = setInterval(() => setIstTime(getKeralaTime()), 30000);
-    return () => clearInterval(t);
-  }, []);
 
   const directWhatsAppUrl = `https://wa.me/${BRAND.leadContact.whatsappNumber}?text=${encodeURIComponent(
     'Hello Karyasthan Events & Caterers, I would like to inquire about catering and events for an upcoming celebration.'
@@ -42,13 +23,13 @@ export default function ContactFooter({ onOpenBooking }) {
           </h2>
         </div>
 
-        {/* 4-COLUMN EDITORIAL STATS WITH VERTICAL DIVIDERS & TABULAR NUMS */}
+        {/* 4-COLUMN EDITORIAL HIGHLIGHTS WITH VERTICAL DIVIDERS & TABULAR NUMS */}
         <div className="stats-strip">
           <div className={`stat-cell reveal ${visible ? 'is-visible' : ''}`}>
             <div className="stat-val tabular-nums">
-              500<span className="stat-unit">+</span>
+              100<span className="stat-unit">%</span>
             </div>
-            <div className="stat-label">WEDDINGS &amp; CELEBRATIONS</div>
+            <div className="stat-label">BESPOKE MENUS &amp; DECOR</div>
           </div>
 
           <div
@@ -56,9 +37,9 @@ export default function ContactFooter({ onOpenBooking }) {
             style={{ '--reveal-delay': '70ms' }}
           >
             <div className="stat-val tabular-nums">
-              11<span className="stat-unit"> spices</span>
+              11<span className="stat-unit"> flavours</span>
             </div>
-            <div className="stat-label">FRESHLY ROASTED DAILY</div>
+            <div className="stat-label">SIGNATURE KERALA MASALA</div>
           </div>
 
           <div
@@ -66,7 +47,7 @@ export default function ContactFooter({ onOpenBooking }) {
             style={{ '--reveal-delay': '140ms' }}
           >
             <div className="stat-val tabular-nums">
-              10<span className="stat-unit">+</span>
+              6<span className="stat-unit">+</span>
             </div>
             <div className="stat-label">LIVE VENUE COUNTERS</div>
           </div>
@@ -78,32 +59,34 @@ export default function ContactFooter({ onOpenBooking }) {
             <div className="stat-val tabular-nums">
               50–5K<span className="stat-unit"> guests</span>
             </div>
-            <div className="stat-label">BESPOKE EVENT SCALE</div>
+            <div className="stat-label">INTIMATE TO GRAND FEASTS</div>
           </div>
         </div>
 
         {/* LUXURY CONTACT CARD */}
         <div className={`contact-card reveal ${visible ? 'is-visible' : ''}`}>
           <div className="contact-card-grid">
-            {/* Left Live Kerala Clock */}
+            {/* Left Booking Status Card */}
             <div className="live-clock-card">
               <div
                 className="mono-eyebrow"
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4ade80' }}
               >
                 <span className="status-dot" />
-                <span>OPEN FOR BOOKINGS</span>
+                <span>BOOKING ENQUIRIES WELCOME</span>
               </div>
-              <div className="live-time-big tabular-nums">{istTime}</div>
-              <div className="mono-eyebrow" style={{ marginTop: '0.5rem' }}>
-                KERALA TIME · IST
+              <div className="live-time-big" style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)' }}>
+                Weddings, Sadhya &amp; Events
+              </div>
+              <div className="mono-eyebrow" style={{ marginTop: '0.6rem' }}>
+                AVITTATHUR · IRINJALAKUDA · THRISSUR
               </div>
               <p
                 style={{
                   marginTop: '1rem',
                   fontFamily: 'var(--font-editorial)',
                   fontStyle: 'italic',
-                  fontSize: '1.14rem',
+                  fontSize: '1.16rem',
                   color: 'var(--accent-yellow)',
                 }}
               >
@@ -122,7 +105,7 @@ export default function ContactFooter({ onOpenBooking }) {
                   <MapPin size={18} color="#e8a838" />
                   <span>{BRAND.locationShort}</span>
                 </div>
-                <div className="mono-eyebrow" style={{ marginTop: '0.35rem', fontSize: '0.64rem' }}>
+                <div className="mono-eyebrow" style={{ marginTop: '0.35rem', fontSize: '0.68rem' }}>
                   {BRAND.branches.toUpperCase()} · THRISSUR, KERALA
                 </div>
               </div>
@@ -224,12 +207,12 @@ export default function ContactFooter({ onOpenBooking }) {
 
           {/* TYPOGRAPHIC KERALA SERVICE-AREA STRIP */}
           <div className="service-areas-strip">
-            <span className="mono-eyebrow" style={{ color: 'var(--accent-gold)', fontSize: '0.62rem' }}>
+            <span className="mono-eyebrow" style={{ color: 'var(--accent-gold)', fontSize: '0.68rem' }}>
               SERVING ACROSS KERALA:
             </span>
             {SERVICE_AREAS.map((area, idx) => (
               <React.Fragment key={area}>
-                <span className="mono-eyebrow" style={{ fontSize: '0.64rem', color: 'var(--text-warm)' }}>
+                <span className="mono-eyebrow" style={{ fontSize: '0.7rem', color: 'var(--text-warm)' }}>
                   {area}
                 </span>
                 {idx < SERVICE_AREAS.length - 1 && (
@@ -251,10 +234,10 @@ export default function ContactFooter({ onOpenBooking }) {
                 <MapPin size={14} color="#e8a838" />
                 <span>{BRAND.locationShort}</span>
               </span>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>
+              <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>
                 {BRAND.branches}
               </span>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>
+              <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>
                 Thrissur, Kerala
               </span>
             </div>
@@ -270,7 +253,7 @@ export default function ContactFooter({ onOpenBooking }) {
                 href={directWhatsAppUrl}
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: '#4ade80', fontSize: '0.84rem' }}
+                style={{ color: '#4ade80', fontSize: '0.86rem' }}
               >
                 WhatsApp Chat ↗
               </a>
@@ -285,7 +268,7 @@ export default function ContactFooter({ onOpenBooking }) {
                   {p.display}
                 </a>
               ))}
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>
+              <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>
                 “{BRAND.tagline}”
               </span>
             </div>

@@ -26,6 +26,15 @@ export default function Navbar({ shortlistCount, onOpenBooking }) {
       setScrolled(y > 40);
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setScrollProgress(Math.min(Math.max(y / docHeight, 0), 1));
+
+      // Scroll-spy: the active section is the last one whose top has crossed 40% of the viewport
+      const threshold = window.innerHeight * 0.4;
+      let current = '';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= threshold) current = item.id;
+      }
+      setActiveId(current);
     };
 
     const onScroll = () => {
@@ -40,26 +49,6 @@ export default function Navbar({ shortlistCount, onOpenBooking }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -87,7 +76,7 @@ export default function Navbar({ shortlistCount, onOpenBooking }) {
             />
           </div>
           <div className="nav-brand-text">
-            <span className="nav-brand-name">KARYASTHAN CATERING</span>
+            <span className="nav-brand-name">KARYASTHAN EVENTS &amp; CATERERS</span>
             <span className="nav-brand-sub">{BRAND.tagline}</span>
           </div>
         </a>
@@ -105,9 +94,9 @@ export default function Navbar({ shortlistCount, onOpenBooking }) {
         </nav>
 
         <div className="nav-actions">
-          <div className="nav-status" title="Irinjalakuda, Avittathur — Open for Event Bookings">
+          <div className="nav-status" title="Irinjalakuda, Avittathur — Booking Enquiries Open">
             <span className="status-dot" />
-            <span>AVITTATHUR · OPEN</span>
+            <span>ENQUIRIES OPEN</span>
           </div>
 
           {shortlistCount > 0 && (

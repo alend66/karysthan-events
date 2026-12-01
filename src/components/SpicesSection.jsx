@@ -11,9 +11,9 @@ export default function SpicesSection() {
               <span className="mono-accent">04</span> — IN THE URULI
             </div>
             <h2 className="section-title">
-              Eleven spices. <br />
-              <span className="editorial-italic">Toasted</span> every <br />
-              morning.
+              Eleven Kerala <br />
+              <span className="editorial-italic">flavours.</span> Fresh <br />
+              every feast.
             </h2>
 
             <div className="spices-macro-wrap">

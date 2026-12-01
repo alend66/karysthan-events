@@ -13,6 +13,42 @@ export default function FaqSection() {
     'Hello Karyasthan Events & Caterers, I have a question about booking catering for an upcoming event.'
   )}`;
 
+  const leftItems = CLIENT_FAQS.filter((_, i) => i % 2 === 0);
+  const rightItems = CLIENT_FAQS.filter((_, i) => i % 2 === 1);
+
+  const renderItem = (item, delayMs) => {
+    const isOpen = openId === item.id;
+    const panelId = `${item.id}-panel`;
+
+    return (
+      <div
+        key={item.id}
+        className={`faq-item ${isOpen ? 'open' : ''} reveal ${visible ? 'is-visible' : ''}`}
+        style={{ '--reveal-delay': `${delayMs}ms` }}
+      >
+        <button
+          type="button"
+          className="faq-trigger"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={() => toggle(item.id)}
+        >
+          <span className="faq-q-left">
+            <span className="faq-num">{item.num}</span>
+            <span className="faq-question">{item.q}</span>
+          </span>
+          <Plus size={18} className="faq-plus" aria-hidden="true" />
+        </button>
+
+        <div id={panelId} className="faq-answer-wrap" role="region">
+          <div className="faq-answer-inner">
+            <p className="faq-answer-text">{item.a}</p>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section id="faq" ref={sectionRef} className="faq-section">
       <div className="container">
@@ -37,7 +73,7 @@ export default function FaqSection() {
               target="_blank"
               rel="noreferrer"
               className="wa-inline-badge"
-              style={{ padding: '0.45rem 0.95rem', fontSize: '0.64rem' }}
+              style={{ padding: '0.45rem 0.95rem', fontSize: '0.68rem' }}
             >
               <MessageCircle size={13} />
               <span>ASK ON WHATSAPP · {BRAND.leadContact.phoneDisplay}</span>
@@ -46,38 +82,12 @@ export default function FaqSection() {
         </div>
 
         <div className="faq-grid">
-          {CLIENT_FAQS.map((item, idx) => {
-            const isOpen = openId === item.id;
-            const panelId = `${item.id}-panel`;
-
-            return (
-              <div
-                key={item.id}
-                className={`faq-item ${isOpen ? 'open' : ''} reveal ${visible ? 'is-visible' : ''}`}
-                style={{ '--reveal-delay': `${(idx % 2) * 80}ms` }}
-              >
-                <button
-                  type="button"
-                  className="faq-trigger"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => toggle(item.id)}
-                >
-                  <span className="faq-q-left">
-                    <span className="faq-num">{item.num}</span>
-                    <span className="faq-question">{item.q}</span>
-                  </span>
-                  <Plus size={18} className="faq-plus" aria-hidden="true" />
-                </button>
-
-                <div id={panelId} className="faq-answer-wrap" role="region">
-                  <div className="faq-answer-inner">
-                    <p className="faq-answer-text">{item.a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          <div className="faq-col">
+            {leftItems.map((item, idx) => renderItem(item, idx * 60))}
+          </div>
+          <div className="faq-col">
+            {rightItems.map((item, idx) => renderItem(item, 60 + idx * 60))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import { BRAND, HERO_DISHES } from '../data/cateringData';
 
 const SPARK_POSITIONS = [
@@ -165,21 +165,22 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
 
           <div className="hero-action-row">
             <a
+              href={BRAND.leadContact.phoneHref}
+              className="hero-call-pill"
+            >
+              <Phone size={13} />
+              <span>CALL {BRAND.leadContact.phoneDisplay}</span>
+            </a>
+
+            <a
               href={checkDateWa}
               target="_blank"
               rel="noreferrer"
               className="hero-wa-ghost"
             >
               <MessageCircle size={13} color="#4ade80" />
-              <span>CHECK DATE · WHATSAPP</span>
+              <span>WHATSAPP DATE</span>
             </a>
-          </div>
-
-          <div className="hero-tagline-chip">
-            <MapPin size={13} color="#e8a838" />
-            <span>
-              “{BRAND.tagline}” · {BRAND.locationShort}
-            </span>
           </div>
         </div>
 
@@ -196,9 +197,10 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
               </defs>
               <text
                 fill="#e8a838"
-                fontSize="8.2"
+                fontSize="7.4"
                 fontFamily="DM Mono, monospace"
-                letterSpacing="2.4"
+                textLength="270"
+                lengthAdjust="spacing"
               >
                 <textPath href="#karyasthanSealPath">
                   ★ IRINJALAKUDA · AVITTATHUR · MAKE YOURS DREAMS HAPPEN ·

@@ -7,8 +7,8 @@
   --border-subtle: rgba(244, 210, 130, 0.12);
   --border-gold: rgba(244, 196, 48, 0.34);
   --text-cream: #f5efe3;
-  --text-warm: #d6cab8;
-  --text-muted: #8b7f70;
+  --text-warm: #dfd4c3;
+  --text-muted: #b2a695;
   --accent-yellow: #f7dc1b;
   --accent-gold: #e8a838;
   --accent-copper: #d67a2b;
@@ -586,22 +586,46 @@ video {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-call-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5c518 0%, #e0962a 100%);
+  color: #090807;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(232, 168, 56, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hero-call-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(244, 196, 48, 0.42);
 }
 
 .hero-wa-ghost {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.48rem 0.92rem;
+  min-height: 40px;
+  padding: 0.52rem 0.96rem;
   border-radius: 999px;
-  border: 1px solid rgba(74, 222, 128, 0.34);
-  background: rgba(74, 222, 128, 0.06);
+  border: 1px solid rgba(74, 222, 128, 0.44);
+  background: rgba(74, 222, 128, 0.1);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #bbf7d0;
+  color: #dcfce7;
   transition: all 0.25s ease;
 }
 
@@ -836,16 +860,16 @@ video {
   border-radius: 3px;
   border: 1px solid transparent;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.67rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(245, 239, 227, 0.38);
+  color: rgba(245, 239, 227, 0.64);
   text-align: left;
   transition: all 0.25s ease;
 }
 
 .hero-table-item:hover {
-  color: rgba(245, 239, 227, 0.84);
+  color: rgba(245, 239, 227, 0.95);
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -1009,7 +1033,7 @@ video {
   opacity: 0.85;
 }
 
-/* ==================== 01 — MANIFESTO (SCROLL ILLUMINATED) ==================== */
+/* ==================== 01 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â MANIFESTO (SCROLL ILLUMINATED) ==================== */
 .manifesto-section {
   padding: clamp(6rem, 12vw, 11rem) 0;
   background: var(--bg-obsidian);
@@ -1066,7 +1090,7 @@ video {
   transform: scale(1.18);
 }
 
-/* ==================== 02 — FIVE STEPS PROCESS ==================== */
+/* ==================== 02 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIVE STEPS PROCESS ==================== */
 .process-section {
   padding: clamp(5rem, 10vw, 9rem) 0;
   background: var(--bg-void);
@@ -1109,6 +1133,7 @@ video {
 .circle-arrow-btn {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid rgba(244, 210, 130, 0.24);
   display: inline-flex;
@@ -1256,7 +1281,7 @@ video {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 196, 48, 0.34);
+  -webkit-text-stroke: 1px rgba(244, 196, 48, 0.3);
 }
 
 .handi-pot-stage {
@@ -1282,7 +1307,7 @@ video {
   color: var(--text-cream);
 }
 
-/* ==================== 03 — LIVE CELEBRATIONS (5 REAL VIDEOS) ==================== */
+/* ==================== 03 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â LIVE CELEBRATIONS (5 REAL VIDEOS) ==================== */
 .reels-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-obsidian);
@@ -1603,7 +1628,7 @@ video {
   background: #100d0a;
 }
 
-/* ==================== 04 — ELEVEN SPICES ==================== */
+/* ==================== 04 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ELEVEN SPICES ==================== */
 .spices-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-void);
@@ -1688,7 +1713,7 @@ video {
   color: rgba(214, 202, 184, 0.75);
 }
 
-/* ==================== 05 — THE MENU ==================== */
+/* ==================== 05 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â THE MENU ==================== */
 .menu-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-obsidian);
@@ -1862,7 +1887,7 @@ video {
   gap: 1rem;
 }
 
-/* ==================== 06 — SIGNATURE PACKAGES ==================== */
+/* ==================== 06 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SIGNATURE PACKAGES ==================== */
 .packages-section {
   padding: clamp(5.5rem, 11vw, 10rem) 0;
   background: var(--bg-void);
@@ -2064,7 +2089,7 @@ video {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(3.2rem, 8.6vw, 7.6rem);
-  color: rgba(245, 239, 227, 0.58);
+  color: rgba(245, 239, 227, 0.86);
   letter-spacing: -0.03em;
 }
 
@@ -2097,7 +2122,7 @@ video {
   text-align: center;
 }
 
-/* ==================== 07 — PROMISE CAROUSEL ==================== */
+/* ==================== 07 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PROMISE CAROUSEL ==================== */
 .promise-section {
   padding: clamp(6rem, 12vw, 10.5rem) 0;
   background: var(--bg-obsidian);
@@ -2165,7 +2190,7 @@ video {
   background: var(--accent-gold);
 }
 
-/* ==================== 08 — FAQ ACCORDION (SYMMETRICAL 2-COL) ==================== */
+/* ==================== 08 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FAQ ACCORDION (SYMMETRICAL 2-COL) ==================== */
 .faq-section {
   padding: clamp(5.5rem, 11vw, 9.5rem) 0;
   background: var(--bg-void);
@@ -2184,8 +2209,14 @@ video {
 .faq-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem 2.4rem;
+  gap: 1.25rem 2.6rem;
   align-items: start;
+}
+
+.faq-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
 }
 
 .faq-item {
@@ -2264,7 +2295,7 @@ video {
   color: rgba(214, 202, 184, 0.82);
 }
 
-/* ==================== 09 — CONTACT HUB & MONUMENTAL FOOTER ==================== */
+/* ==================== 09 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CONTACT HUB & MONUMENTAL FOOTER ==================== */
 .contact-section {
   padding: clamp(6rem, 11vw, 10rem) 0 0;
   background: linear-gradient(180deg, #0b0908 0%, #070605 100%);
@@ -2748,10 +2779,18 @@ video {
   }
 
   .hero-sticky {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto auto;
     padding-top: 78px;
     gap: 0.45rem;
+  }
+
+
+  .hero-left,
+  .hero-stage,
+  .hero-right,
+  .hero-bottom-bar {
+    min-width: 0;
   }
 
   .hero-left {
@@ -2826,11 +2865,10 @@ video {
 
   .stats-strip {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem 0;
+    gap: 1.75rem 1.4rem;
   }
-
   .stat-cell {
-    padding: 0 1rem;
+    padding: 0;
     border-right: none;
   }
 

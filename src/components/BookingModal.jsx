@@ -124,15 +124,16 @@ export default function BookingModal({
             <h3
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.85rem',
+                fontSize: '1.8rem',
                 fontWeight: 500,
                 marginTop: '0.25rem',
+                lineHeight: 1.12,
               }}
             >
-              Plan your <span className="editorial-italic">feast with us.</span>
+              Plan your <span className="editorial-italic">feast.</span>
             </h3>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-              “{BRAND.tagline}” — Share your date &amp; guest count for fast WhatsApp quotes.
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
+              “{BRAND.tagline}” — Share your date &amp; guest count for a tailored WhatsApp quote.
             </p>
           </div>
 
@@ -276,7 +277,7 @@ export default function BookingModal({
               <input
                 id="bk-name"
                 type="text"
-                placeholder="e.g. Arun Nair"
+                placeholder="Your full name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
@@ -355,9 +356,9 @@ export default function BookingModal({
             </button>
             <div
               className="mono-eyebrow"
-              style={{ textAlign: 'center', marginTop: '0.65rem', fontSize: '0.58rem' }}
+              style={{ textAlign: 'center', marginTop: '0.65rem', fontSize: '0.64rem' }}
             >
-              SERVING 50 TO 5,000+ GUESTS · FAST RESPONSE FROM AVITTATHUR DESK
+              WE REPLY ON WHATSAPP AS SOON AS WE CAN
             </div>
           </div>
         </form>

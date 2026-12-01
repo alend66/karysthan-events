@@ -31,6 +31,8 @@ export const SERVICE_AREAS = [
   'Chalakudy',
   'Kodungallur',
   'Angamaly',
+  'Aluva',
+  'Perumbavoor',
   'Kochi',
 ];
 
@@ -44,8 +46,8 @@ export const HERO_DISHES = [
     giantWord: 'Biriyani',
     listLabel: 'MALABAR DUM BIRIYANI',
     description:
-      'Tender bone-in chicken and aged saffron kaima rice, sealed under golden dough in hammered copper and slow-cooked with eleven hand-roasted spices.',
-    badge: 'WEDDINGS · 500+ GUESTS',
+      'Tender bone-in chicken and fragrant kaima rice, sealed under dough in hammered copper and slow-cooked on dum.',
+    badge: 'WEDDINGS · GROUP FEASTS',
     menuCategory: 'BIRIYANI & RICE',
     stillImage: '/images/hero-biriyani-sealed.jpg',
     actionImage: '/images/hero-biriyani-explode.jpg',
@@ -61,7 +63,7 @@ export const HERO_DISHES = [
     giantWord: 'Mappas',
     listLabel: 'DUCK MAPPAS & APPAM',
     description:
-      'Slow-simmered heritage duck folded into velvety onnampaal (first-press coconut milk), shallots, and crushed pepper. Paired with warm lacy sponge appam.',
+      'Slow-simmered heritage duck folded into velvety onnampaal (first-press coconut milk) and shallots, paired with lacy sponge appam.',
     badge: 'CROWD FAVORITE',
     menuCategory: 'KERALA SPECIALS',
     stillImage: '/images/hero-mappas-still.jpg',
@@ -78,7 +80,7 @@ export const HERO_DISHES = [
     giantWord: 'Tandoori',
     listLabel: 'CHARCOAL TANDOORI',
     description:
-      'Twelve-hour marinade of Kashmiri chilli, hung curd, and freshly roasted masala. Flame-kissed over glowing charcoal live at your celebration venue.',
+      'Twelve-hour marinade of Kashmiri chilli, hung curd, and freshly roasted masala, flame-kissed live at your venue.',
     badge: 'LIVE FIRE COUNTER',
     menuCategory: 'LIVE COUNTERS',
     stillImage: '/images/hero-tandoori-still.jpg',
@@ -95,13 +97,13 @@ export const HERO_DISHES = [
     giantWord: 'Porotta',
     listLabel: 'BEEF FRY & POROTTA',
     description:
-      'Deep mahogany slow-roasted Kerala beef studded with golden thengakothu (coconut slivers) and crisp curry leaves, torn beside flaky Malabar porotta.',
+      'Slow-roasted mahogany Kerala beef with golden thengakothu (coconut slivers) and curry leaves, torn beside flaky Malabar porotta.',
     badge: 'MUST-TRY SIGNATURE',
     menuCategory: 'KERALA SPECIALS',
     stillImage: '/images/hero-beef-porotta.jpg',
     actionImage: '/images/hero-beef-porotta.jpg',
     accentGlow: 'rgba(205, 122, 50, 0.24)',
-    malayalam: 'നാടൻ ബീഫ് & പൊറോട്ട',
+    malayalam: 'നാടൻ ബീഫ് ഉലർത്തിയത് & പൊറോട്ട',
   },
   {
     id: 'fish-roast',
@@ -112,13 +114,13 @@ export const HERO_DISHES = [
     giantWord: 'Meen Roast',
     listLabel: 'STUFFED ROAST FISH',
     description:
-      'Whole coastal catch stuffed with caramelized Malabar shallot-chilli masala, slow-seared until smoky at the edges and finished with charred lime and curry leaves.',
+      'Whole coastal catch stuffed with caramelized Malabar shallot-chilli masala, seared smoky and finished with charred lime.',
     badge: 'WEDDING SHOWSTOPPER',
     menuCategory: 'KERALA SPECIALS',
     stillImage: '/images/hero-fish-roast.jpg',
     actionImage: '/images/hero-fish-roast.jpg',
     accentGlow: 'rgba(220, 108, 48, 0.24)',
-    malayalam: 'നിറച്ചു പൊരിച്ച മീൻ',
+    malayalam: 'മീൻ നിറച്ചു പൊരിച്ചത്',
   },
   {
     id: 'ember-tikka',
@@ -129,7 +131,7 @@ export const HERO_DISHES = [
     giantWord: 'Tikka',
     listLabel: 'EMBER PANEER TIKKA',
     description:
-      'Fresh cottage cheese, bell peppers, and shallots marinated in ajwain-spiced hung curd and blistered over glowing venue charcoal.',
+      'Fresh cottage cheese, bell peppers, and shallots marinated in ajwain-spiced hung curd and blistered over glowing charcoal.',
     badge: 'LIVE VEGETARIAN BAR',
     menuCategory: 'LIVE COUNTERS',
     stillImage: '/images/editorial-fire-skewers.jpg',
@@ -146,7 +148,7 @@ export const HERO_DISHES = [
     giantWord: 'Payasam',
     listLabel: 'PALADA PAYASAM & BAR',
     description:
-      'Slow-caramelized rose-gold Palada Payasam simmered in brass urulis with ghee-roasted cashews, paired with warm carrot halwa, exotic herbal teas, and chilled mojitos.',
+      'Slow-caramelized rose-gold Palada Payasam simmered in brass urulis with ghee-roasted cashews, paired with exotic herbal teas and mojitos.',
     badge: 'DESSERT & MOCKTAIL BAR',
     menuCategory: 'SWEETS & DRINKS',
     stillImage: '/images/hero-payasam-splash.jpg',
@@ -161,13 +163,13 @@ export const PROCESS_STEPS = [
     num: '01',
     title: 'Source & Roast',
     malayalam: 'മസാല വറുക്കൽ',
-    desc: 'Fresh whole Malabar spices from Thrissur markets — sun-dried, toasted in brass urulis, and stone-ground fresh before every single wedding.',
+    desc: 'Fresh whole Malabar spices from Thrissur markets — sun-dried, toasted in brass urulis, and stone-ground fresh before every celebration.',
     image: '/images/editorial-spices-float.jpg',
   },
   {
     num: '02',
     title: 'Marinate Overnight',
-    malayalam: 'രുചിക്കൂട്ട്',
+    malayalam: 'മസാല പുരട്ടൽ',
     desc: 'Twelve unhurried hours in hand-pounded ginger, garlic, Kashmiri chilli, and Tellicherry pepper so every morsel holds deep aroma to the bone.',
     image: '/images/hero-tandoori-explode.jpg',
   },
@@ -189,7 +191,7 @@ export const PROCESS_STEPS = [
     num: '05',
     title: 'Royal Hospitality',
     malayalam: 'ആതിഥേയത്വം',
-    desc: 'Uniformed Karyasthan captains orchestrating floral stages, golden buffet spreads, and warm Kerala hospitality for 50 to 5,000+ guests.',
+    desc: 'Uniformed Karyasthan captains orchestrating floral stages, golden buffet spreads, and warm Kerala hospitality from intimate gatherings to grand weddings.',
     image: '/images/hero-payasam-splash.jpg',
   },
 ];
@@ -206,9 +208,9 @@ export const FEATURED_REELS = [
     highlights: ['Exotic Tea Bar', 'Live Pizza & Grill', 'Chammanthi Island', 'Stage Decor'],
   },
   {
-    id: 'm4tech-vlog',
-    tag: 'FEATURED WEDDING VLOG · 00:56',
-    title: "Praveen's Royal Wedding Feast",
+    id: 'wedding-feast-reel',
+    tag: 'FEATURED WEDDING REEL · 00:56',
+    title: 'Royal Wedding Feast Walkthrough',
     subtitle:
       'Live food walkthrough featuring Duck Mappas, Nadan Beef Fry, Sponge Appam, Live Momos & Mini Burgers, Luxury Salad Bar, and Warm Carrot Halwa.',
     location: 'Irinjalakuda · Thrissur',
@@ -241,7 +243,7 @@ export const CLIENT_STORY_REELS = [
   {
     id: 'couple-review',
     tag: 'WEDDING RECEPTION',
-    title: "Livin & Priya's Reception",
+    title: 'Thrissur Wedding Reception',
     location: 'Thrissur · Grand Reception',
     quote:
       '“Premium-level food, breathtaking stage decor, and warm uniformed service from start to finish. Thank you Karyasthan Events for making our wedding unforgettable!”',
@@ -255,7 +257,7 @@ export const ELEVEN_SPICES = [
     num: '01',
     name: 'Green Cardamom',
     malayalam: 'ഏലയ്ക്ക · Elakka',
-    note: 'Idukki-grown pods cracked just before cooking. The first sweet note that rises when the lid lifts.',
+    note: 'Aromatic Kerala pods cracked just before cooking. The first sweet note that rises when the handi lid lifts.',
   },
   {
     num: '02',
@@ -303,7 +305,7 @@ export const ELEVEN_SPICES = [
     num: '09',
     name: 'Fresh Curry Leaves',
     malayalam: 'കറിവേപ്പില · Kariveppila',
-    note: 'Plucked fresh each morning in Avittathur — crackled in coconut oil for unmistakable Kerala soul.',
+    note: 'Fresh curry leaves crackled in coconut oil for unmistakable Kerala soul.',
   },
   {
     num: '10',
@@ -314,7 +316,7 @@ export const ELEVEN_SPICES = [
   {
     num: '11',
     name: 'Pure Nadan Ghee',
-    malayalam: 'നാടൻ നെയ്യ് · Nadan Neyyu',
+    malayalam: 'നാടൻ നെയ്യ് · Nadan Nei',
     note: 'Clarified golden butter poured over biriyani layers, toasted cashews, and steaming vazhayila sadhyas.',
   },
 ];
@@ -340,7 +342,7 @@ export const MENU_CATEGORIES = [
         num: '03',
         name: 'Kashmiri Fruit & Nut Pulao',
         desc: 'Fragrant saffron basmati studded with fresh apple, pomegranate, pineapple, caramelized onions & roasted cashews',
-        tag: 'FEATURED IN VLOG',
+        tag: 'SEEN IN OUR REEL',
       },
       {
         num: '04',
@@ -350,8 +352,8 @@ export const MENU_CATEGORIES = [
       },
       {
         num: '05',
-        name: 'Grand 26-Course Kerala Sadhya',
-        desc: 'Authentic vazhayila feast with parippu & pure nadan neyyu, sambar, avial, olan, kalan, pachadi, erissery, injipuli, upperi — crowned with Rose-Gold Palada Payasam & Ada Pradhaman',
+        name: 'Grand 26-Dish Kerala Sadhya',
+        desc: 'Authentic vazhayila feast with parippu & pure nadan nei, sambar, avial, olan, kalan, pachadi, erissery, injipuli, upperi — crowned with Rose-Gold Palada Payasam & Ada Pradhaman',
         tag: 'TRADITIONAL',
       },
       {
@@ -375,7 +377,7 @@ export const MENU_CATEGORIES = [
       {
         num: '02',
         name: 'Nadan Beef Fry (Ularthiyathu)',
-        desc: 'Slow-roasted in dark Tellicherry pepper masala with golden thengakothu (fried coconut slivers), shallots & crackled Avittathur curry leaves',
+        desc: 'Slow-roasted in dark Tellicherry pepper masala with golden thengakothu (fried coconut slivers), shallots & crackled curry leaves',
         tag: 'CROWD FAVORITE',
       },
       {
@@ -435,7 +437,7 @@ export const MENU_CATEGORIES = [
       {
         num: '05',
         name: 'Grand Luxury Salad & Chammanthi Island',
-        desc: 'Illuminated marble display with 15+ international salads, carved fruit towers, stone-mortar chammanthis & bharani pickles',
+        desc: 'Illuminated marble display with fresh international salads, carved fruit towers, stone-mortar chammanthis & bharani pickles',
         tag: 'SIGNATURE SETUP',
       },
       {
@@ -452,7 +454,7 @@ export const MENU_CATEGORIES = [
     items: [
       {
         num: '01',
-        name: 'Butter Chicken Makhani',
+        name: 'Butter Chicken',
         desc: 'Tandoor-charred chicken simmered in velvety tomato-cashew gravy finished with butter & kasuri methi',
         tag: 'NORTH INDIAN',
       },
@@ -501,13 +503,13 @@ export const MENU_CATEGORIES = [
       {
         num: '03',
         name: 'Rose-Gold Palada Payasam',
-        desc: 'Slow-reduced caramelized milk and silken rice ada simmered for hours in brass urulis, finished with ghee-toasted cashews & Idukki cardamom',
+        desc: 'Slow-reduced caramelized milk and silken rice ada simmered for hours in brass urulis, finished with ghee-toasted cashews & cardamom',
         tag: 'ROYAL DESSERT',
       },
       {
         num: '04',
         name: 'Warm Carrot Halwa & Ice Cream',
-        desc: 'Rich slow-cooked gajar ka halwa in khoya & pure ghee, served piping hot beside chilled vanilla scoops',
+        desc: 'Rich slow-cooked carrot halwa in khoya & pure ghee, served piping hot beside chilled vanilla scoops',
         tag: 'CROWD FAVORITE',
       },
       {
@@ -527,33 +529,33 @@ export const EVENT_PACKAGES = [
     tier: 'HERITAGE · 150 TO 2,000+ GUESTS',
     title: 'Traditional Sadhya & Engagement',
     malayalam: 'പരമ്പരാഗത സദ്യ & നിശ്ചയം',
-    idealFor: 'Kalyana Sadhya · Temple Weddings · Engagements',
+    idealFor: 'Kalyana Sadhya · Temple Weddings · Engagements · Manasammatham',
     summary:
-      'Disciplined vazhayila tradition cooked in brass urulis before dawn in Avittathur — crafted for families who never compromise on authentic timing or taste.',
+      'Traditional vazhayila Sadhya cooked in brass urulis from before dawn in Avittathur — served on time, batch after batch, the way your family expects.',
     highlights: [
       'Welcome Counter: Spiced Sambharam, Tender Coconut or Fresh Lime Coolers',
-      'Authentic 26-Course Vazhayila Sadhya with Parippu, Nadan Ghee, Sambar & Avial',
+      'Grand 26-Dish Vazhayila Sadhya with Parippu, Nadan Ghee, Sambar & Avial',
       'Twin Payasam Finale: Rose-Gold Palada Payasam & Slow-Simmered Ada Pradhaman',
       'Synchronized Leaf-Service Crew for Unhurried Multi-Batch Seating',
       'Optional Evening Non-Veg Buffet or Exotic Herbal Tea Station',
     ],
     featured: false,
-    ctaLabel: 'CONFIGURE SADHYA',
+    ctaLabel: 'GET SADHYA QUOTE',
     modalPreset: {
       packageName: 'Traditional Sadhya & Engagement',
       eventType: 'Traditional Sadhya',
       guests: '300 - 500',
-      addons: ['26-Course Sadhya', 'Exotic Herbal Tea Bar'],
+      addons: ['26-Dish Sadhya', 'Exotic Herbal Tea Bar'],
     },
     whatsappPrefill:
-      'Hello Karyasthan Events & Caterers, I would like details and availability for the Traditional Sadhya & Engagement package.',
+      'Hello Karyasthan Events & Caterers, I would like a per-plate quote for the Traditional Sadhya & Engagement package.',
   },
   {
     id: 'royal-wedding',
     num: '02',
-    tier: 'MOST CHOSEN · 300 TO 5,000+ GUESTS',
+    tier: 'FLAGSHIP · 300 TO 5,000+ GUESTS',
     title: 'The Royal Wedding Banquet',
-    malayalam: 'റോയൽ വിവാഹ വിരുന്ന് & സ്റ്റേജ്',
+    malayalam: 'റോയൽ വിവാഹ വിരുന്ന്',
     idealFor: 'Grand Weddings · Receptions · Madhuramveppu',
     summary:
       'Our flagship full-scale Kerala wedding feast — pairing live Charcoal Tandoori, copper-sealed Malabar Dum, Avittathur Duck Mappas, and optional floral stage artistry.',
@@ -566,7 +568,7 @@ export const EVENT_PACKAGES = [
       'Single-Window Bundle Available: Floral Wedding Stage Decor & Grand Entry',
     ],
     featured: true,
-    ctaLabel: 'CONFIGURE WEDDING BANQUET',
+    ctaLabel: 'GET WEDDING QUOTE',
     modalPreset: {
       packageName: 'The Royal Wedding Banquet',
       eventType: 'Wedding Reception',
@@ -574,7 +576,7 @@ export const EVENT_PACKAGES = [
       addons: ['Floral Stage Decor', 'Charcoal Tandoori', 'Exotic Herbal Tea Bar', 'Live Pizza & Momos'],
     },
     whatsappPrefill:
-      'Hello Karyasthan Events & Caterers, I would like a custom quote for The Royal Wedding Banquet package.',
+      'Hello Karyasthan Events & Caterers, I would like a per-plate quote for The Royal Wedding Banquet package.',
   },
   {
     id: 'baptism-housewarming',
@@ -584,7 +586,7 @@ export const EVENT_PACKAGES = [
     malayalam: 'മാമോദീസ & ഗൃഹപ്രവേശം',
     idealFor: 'Baptisms · Gruhapravesham · Family Milestones',
     summary:
-      'Effortless courtyard or parish-hall hospitality where every dish arrives heirloom-fresh and our uniformed team manages setup, service, and wrap-up.',
+      'Effortless courtyard or parish-hall hospitality — fresh, warm, and our uniformed team handles setup, service, and wrap-up.',
     highlights: [
       'Welcome Cooler Bar with Mini Burgers & Gourmet Sandwiches for Mingling',
       'Heritage Main Line: Avittathur Duck Mappas, Sponge Appam & Nadan Beef Fry',
@@ -594,7 +596,7 @@ export const EVENT_PACKAGES = [
       'Optional Pastel Baptism Backdrop, Floral Arch & Courtyard Canopy',
     ],
     featured: false,
-    ctaLabel: 'CONFIGURE FAMILY FEAST',
+    ctaLabel: 'GET FAMILY FEAST QUOTE',
     modalPreset: {
       packageName: 'Baptism & Housewarming Feast',
       eventType: 'Baptism Celebration',
@@ -602,7 +604,7 @@ export const EVENT_PACKAGES = [
       addons: ['Floral Stage Decor', 'Exotic Herbal Tea Bar'],
     },
     whatsappPrefill:
-      'Hello Karyasthan Events & Caterers, I would like a custom quote for the Baptism & Housewarming Feast package.',
+      'Hello Karyasthan Events & Caterers, I would like a per-plate quote for the Baptism & Housewarming Feast package.',
   },
 ];
 
@@ -611,7 +613,7 @@ export const BOOKING_ADDONS = [
   'Exotic Herbal Tea Bar',
   'Live Pizza & Momos',
   'Charcoal Tandoori',
-  '26-Course Sadhya',
+  '26-Dish Sadhya',
   'Request Kitchen Tasting',
 ];
 
@@ -631,13 +633,13 @@ export const HOUSE_PROMISES = [
   {
     num: '03',
     quote:
-      'Every spice is roasted fresh before dawn in Avittathur — never pre-ground mixes, never shortcuts, whether serving 50 guests or 5,000.',
+      'Whole spices are roasted fresh in our Avittathur kitchen — never pre-ground mixes, never shortcuts, whether serving 50 guests or a grand banquet.',
     label: 'PROMISE NO. 03 · ZERO SHORTCUTS',
   },
   {
     num: '04',
     quote:
-      'From grand wedding stage decor and live saxophone entries to exotic tea bars and crystal buffet islands — one team owns your entire day.',
+      'From floral wedding stages and grand venue entrances to exotic tea bars and illuminated buffet islands — one team owns your entire day.',
     label: 'PROMISE NO. 04 · COMPLETE EVENTS & CATERING',
   },
 ];
@@ -647,7 +649,7 @@ export const CLIENT_FAQS = [
     id: 'faq-capacity',
     num: '01',
     q: 'What guest count range can Karyasthan Catering handle?',
-    a: 'We cater comfortably for intimate family celebrations starting at 50 guests — such as baptisms, engagements, and housewarmings — all the way up to grand 5,000+ guest wedding banquets and convention-center Sadhyas. Every event gets a dedicated service captain and scaled crew.',
+    a: 'We cater comfortably for intimate family celebrations starting at 50 guests — such as baptisms, engagements, and housewarmings — all the way up to grand wedding banquets and convention-center Sadhyas. Every event gets a dedicated service captain and scaled crew.',
   },
   {
     id: 'faq-custom',
@@ -665,18 +667,18 @@ export const CLIENT_FAQS = [
     id: 'faq-areas',
     num: '04',
     q: 'Which locations across Kerala do you serve?',
-    a: 'Based in Irinjalakuda, Avittathur (with hubs across Avittathur–Urakam and Mala–Madathumpadi), we regularly cater across Thrissur, Chalakudy, Kodungallur, Mala, Angamaly, Aluva, Perumbavoor, and Ernakulam/Kochi. Reach out with your venue for destination weddings elsewhere in Kerala.',
+    a: 'Based in Irinjalakuda, Avittathur (with hubs across Avittathur–Urakam and Mala–Madathumpadi), we regularly cater across Thrissur, Chalakudy, Kodungallur, Mala, Angamaly, Aluva, Perumbavoor, and Kochi. Reach out with your venue for destination weddings elsewhere in Kerala.',
   },
   {
     id: 'faq-combo',
     num: '05',
-    q: 'Can we combine Traditional 26-Course Veg Sadhya with Non-Veg Buffet & Live Counters?',
-    a: 'Absolutely. Many Thrissur and Ernakulam families book our traditional vazhayila Sadhya for the morning muhurtham and pair it with evening live Charcoal Tandoori, Wood-Fired Pizza, Steamed Momos, Duck Mappas, and our Exotic Herbal Tea Bar.',
+    q: 'Can we combine a traditional Veg Sadhya with a Non-Veg Buffet & Live Counters?',
+    a: 'Absolutely. A popular combination is our traditional vazhayila Sadhya for the morning muhurtham, paired with evening live Charcoal Tandoori, Wood-Fired Pizza, Steamed Momos, Duck Mappas, and our Exotic Herbal Tea Bar.',
   },
   {
     id: 'faq-booking',
     num: '06',
     q: 'How far in advance should we book our celebration date?',
-    a: 'Peak Kerala wedding muhurtham dates typically fill 2 to 4 months ahead, while intimate baptisms and housewarmings are best booked 2 to 4 weeks prior. WhatsApp or call +91 97472 08500 (or +91 85474 8490) with your date and estimated guest count for instant availability.',
+    a: 'Auspicious wedding muhurtham dates fill quickly, so message us your date as early as you can. WhatsApp or call +91 97472 08500 (or +91 85474 8490) with your date and estimated guest count and we will confirm availability.',
   },
 ];

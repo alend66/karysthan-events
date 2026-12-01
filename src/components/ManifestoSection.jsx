@@ -11,8 +11,7 @@ const TOKENS = [
   { type: 'word', text: 'in' },
   { type: 'word', text: 'Avittathur.' },
   { type: 'thumb', src: '/images/editorial-spices-float.jpg', alt: 'Whole Kerala spices' },
-  { type: 'word', text: 'Eleven' },
-  { type: 'word', text: 'whole' },
+  { type: 'word', text: 'Whole' },
   { type: 'word', text: 'Malabar' },
   { type: 'word', text: 'spices' },
   { type: 'word', text: 'are' },
@@ -40,11 +39,13 @@ const TOKENS = [
   { type: 'word', text: 'craft' },
   { type: 'word', text: 'every' },
   { type: 'word', text: 'plate' },
-  { type: 'word', text: 'to' },
-  { type: 'word', text: 'Make', gold: true },
+  { type: 'word', text: 'under' },
+  { type: 'word', text: 'one' },
+  { type: 'word', text: 'promise:' },
+  { type: 'word', text: '“Make', gold: true },
   { type: 'word', text: 'yours', gold: true },
   { type: 'word', text: 'dreams', gold: true },
-  { type: 'word', text: 'happen.', gold: true },
+  { type: 'word', text: 'happen.”', gold: true },
 ];
 
 export default function ManifestoSection() {

@@ -4,6 +4,7 @@ import { BRAND } from '../data/cateringData';
 
 export default function FloatingConciergeDock({ shortlist, isModalOpen, onOpenBooking }) {
   const [pastHeroFold, setPastHeroFold] = useState(false);
+  const [contactInView, setContactInView] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -14,7 +15,19 @@ export default function FloatingConciergeDock({ shortlist, isModalOpen, onOpenBo
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (isModalOpen || !pastHeroFold) return null;
+  // Auto-hide the floating dock once the Contact section is visible so it never covers contact links
+  useEffect(() => {
+    const contactEl = document.getElementById('contact');
+    if (!contactEl) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setContactInView(entry.isIntersecting),
+      { threshold: 0.12 }
+    );
+    observer.observe(contactEl);
+    return () => observer.disconnect();
+  }, []);
+
+  if (isModalOpen || !pastHeroFold || contactInView) return null;
 
   const waText =
     shortlist.length > 0

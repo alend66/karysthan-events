@@ -69,8 +69,8 @@ export default function ReelsGallerySection({ onModalChange }) {
           </div>
 
           <p className="reels-sub">
-            Real weddings, baptisms, live counters, and unscripted family reviews across
-            Irinjalakuda, Thrissur, and Angamaly.
+            Real weddings, baptisms, live counters, and family reviews across Irinjalakuda,
+            Thrissur, and Angamaly.
           </p>
         </div>
 

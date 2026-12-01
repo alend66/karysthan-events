@@ -21,8 +21,8 @@ export default function PackagesSection({ onConfigurePackage }) {
           </div>
 
           <p className="reels-sub">
-            Three proven Kerala hospitality blueprints — every single dish, live counter,
-            and floral stage detail is customizable to your family’s taste and guest count.
+            Three Kerala celebration menus — every dish, live counter, and floral stage
+            detail is custom-quoted per plate to your guest count.
           </p>
         </div>
 
