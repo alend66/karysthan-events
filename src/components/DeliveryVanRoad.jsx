@@ -68,9 +68,6 @@ export default function DeliveryVanRoad({ isModalOpen }) {
       <div ref={roadRef} className="eeco-road" />
 
       <div ref={vanRef} className="eeco-van">
-        {/* Warm headlight beam pool across dark road */}
-        <div className="eeco-beam" />
-        <div className="eeco-lamp-glow" />
         <div className="eeco-puffs">
           <i />
           <i />
