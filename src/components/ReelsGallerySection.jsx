@@ -1,58 +1,194 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, X, MapPin, Volume2, Sparkles, MessageCircle } from 'lucide-react';
+import { Play, X, MapPin, Volume2, MessageCircle, Film, Camera } from 'lucide-react';
 import { BRAND, FEATURED_REELS, CLIENT_STORY_REELS } from '../data/cateringData';
 import { useReveal } from '../hooks/useReveal';
 
-function ReelCardVideo({ src, posterTime = 1.2, playing }) {
+const FEAST_PHOTOS = [
+  {
+    id: 'photo-biriyani',
+    type: 'photo',
+    tag: 'SIGNATURE FEAST PHOTO',
+    title: 'Malabar Chicken Dum Biriyani',
+    caption: 'sealed in copper, served hot ✦',
+    location: 'Avittathur · Irinjalakuda',
+    imageSrc: '/images/hero-biriyani-explode.jpg',
+    tilt: '-2.2deg',
+  },
+  {
+    id: 'photo-mappas',
+    type: 'photo',
+    tag: 'KERALA CLASSIC PHOTO',
+    title: 'Avittathur Duck Mappas',
+    caption: 'onnampaal coconut richness ✦',
+    location: 'Thrissur Weddings',
+    imageSrc: '/images/hero-mappas-splash.jpg',
+    tilt: '1.9deg',
+  },
+  {
+    id: 'photo-tandoori',
+    type: 'photo',
+    tag: 'LIVE TANDOOR PHOTO',
+    title: 'Charcoal Tandoori Chicken',
+    caption: 'flame-kissed at your venue ✦',
+    location: 'Live Fire Counter',
+    imageSrc: '/images/hero-tandoori-explode.jpg',
+    tilt: '-1.5deg',
+  },
+  {
+    id: 'photo-beef',
+    type: 'photo',
+    tag: 'THRISSUR FAVORITE PHOTO',
+    title: 'Nadan Beef Fry & Porotta',
+    caption: 'crisp thengakothu & flaky layers ✦',
+    location: 'Wedding Buffet Star',
+    imageSrc: '/images/hero-beef-porotta.jpg',
+    tilt: '2.1deg',
+  },
+  {
+    id: 'photo-fish',
+    type: 'photo',
+    tag: 'BUFFET CENTERPIECE PHOTO',
+    title: 'Malabar Stuffed Roast Fish',
+    caption: 'grand banquet showstopper ✦',
+    location: 'Grand Receptions',
+    imageSrc: '/images/hero-fish-roast.jpg',
+    tilt: '-1.8deg',
+  },
+  {
+    id: 'photo-payasam',
+    type: 'photo',
+    tag: 'ROYAL FINALE PHOTO',
+    title: 'Rose-Gold Palada Payasam',
+    caption: 'sweet memories in every bowl ✦',
+    location: 'Sadhya & Receptions',
+    imageSrc: '/images/hero-payasam-splash.jpg',
+    tilt: '1.6deg',
+  },
+];
+
+const VIDEO_POSTERS = [
+  '/images/hero-biriyani-sealed.jpg',
+  '/images/hero-mappas-still.jpg',
+  '/images/hero-payasam-splash.jpg',
+  '/images/hero-tandoori-still.jpg',
+  '/images/hero-beef-porotta.jpg',
+];
+
+const VIDEO_POLAROIDS = [
+  ...FEATURED_REELS.map((r, i) => ({
+    ...r,
+    type: 'video',
+    poster: VIDEO_POSTERS[i],
+    caption: i === 0 ? 'grand live counters in motion ✦' : 'royal wedding feast walkthrough ✦',
+    posterTime: r.id === 'showcase' ? 6.2 : 2.8,
+    tilt: i === 0 ? '-2.1deg' : '1.8deg',
+  })),
+  ...CLIENT_STORY_REELS.map((s, i) => ({
+    ...s,
+    type: 'video',
+    poster: VIDEO_POSTERS[i + 2],
+    caption:
+      i === 0
+        ? 'happy baptism moments ✦'
+        : i === 1
+        ? 'wedding & floral stage craft ✦'
+        : 'celebrations remembered forever ✦',
+    posterTime: 0.8,
+    tilt: i === 0 ? '-1.6deg' : i === 1 ? '2.2deg' : '-1.9deg',
+  })),
+];
+
+const ALL_MEDIA = [
+  VIDEO_POLAROIDS[0],
+  FEAST_PHOTOS[0],
+  VIDEO_POLAROIDS[1],
+  FEAST_PHOTOS[1],
+  VIDEO_POLAROIDS[2],
+  FEAST_PHOTOS[2],
+  VIDEO_POLAROIDS[3],
+  FEAST_PHOTOS[3],
+  VIDEO_POLAROIDS[4],
+  FEAST_PHOTOS[4],
+  FEAST_PHOTOS[5],
+];
+
+function LazyPolaroidVideo({ src, poster, posterTime, shouldLoad, playing }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
     const v = videoRef.current;
-    if (!v) return;
+    if (!v || !shouldLoad) return;
     if (playing) {
       v.play().catch(() => {});
     } else {
       v.pause();
     }
-  }, [playing]);
+  }, [playing, shouldLoad]);
 
   return (
     <video
       ref={videoRef}
-      src={`${src}#t=${posterTime}`}
+      src={shouldLoad ? `${src}#t=${posterTime}` : undefined}
+      poster={poster}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={shouldLoad ? 'metadata' : 'none'}
     />
   );
 }
 
 export default function ReelsGallerySection({ onModalChange }) {
-  const [activeReel, setActiveReel] = useState(null);
+  const [filter, setFilter] = useState('ALL');
+  const [activeMedia, setActiveMedia] = useState(null);
   const [hoveredId, setHoveredId] = useState(null);
-  const [sectionRef, visible] = useReveal(0.08);
+  const [nearViewport, setNearViewport] = useState(false);
+  const [sectionRef, visible] = useReveal(0.06);
+
+  // Lazy-activate video metadata ONLY when the user scrolls within 500px of the gallery (prevents mobile scroll lag!)
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [sectionRef]);
 
   useEffect(() => {
-    onModalChange?.(Boolean(activeReel));
-    if (!activeReel) return;
+    onModalChange?.(Boolean(activeMedia));
+    if (!activeMedia) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKey = (e) => {
-      if (e.key === 'Escape') setActiveReel(null);
+      if (e.key === 'Escape') setActiveMedia(null);
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
     };
-  }, [activeReel, onModalChange]);
+  }, [activeMedia, onModalChange]);
 
-  const getReelWaLink = (reel) =>
+  const items =
+    filter === 'VIDEOS'
+      ? VIDEO_POLAROIDS
+      : filter === 'PHOTOS'
+      ? FEAST_PHOTOS
+      : ALL_MEDIA;
+
+  const getMediaWaLink = (media) =>
     `https://wa.me/${BRAND.leadContact.whatsappNumber}?text=${encodeURIComponent(
-      `Hello Karyasthan Events & Caterers, I just watched "${reel.title}" on your website and would like to inquire for an upcoming celebration.`
+      `Hello Karyasthan Events & Caterers, I loved "${media.title}" in your gallery and would like to inquire for an upcoming celebration.`
     )}`;
 
   return (
@@ -61,136 +197,130 @@ export default function ReelsGallerySection({ onModalChange }) {
         <div className={`reels-header reveal ${visible ? 'is-visible' : ''}`}>
           <div>
             <div className="mono-eyebrow">
-              <span className="mono-accent">03</span> — REAL CELEBRATIONS · ON FILM
+              <span className="mono-accent">03</span> — REAL CELEBRATIONS · VIDEOS &amp; PHOTOS
             </div>
             <h2 className="section-title">
-              Seen at the <span className="editorial-italic">feast.</span>
+              Postcards from <span className="editorial-italic">the feast.</span>
             </h2>
           </div>
 
           <p className="reels-sub">
-            Real weddings, baptisms, live counters, and family reviews across Irinjalakuda,
-            Thrissur, and Angamaly.
+            Real weddings, baptisms, live counters, family reviews, and signature dishes
+            captured across Irinjalakuda, Thrissur, and Angamaly — tap any card to open.
           </p>
         </div>
 
-        {/* TOP 2 FEATURED SHOWREELS */}
-        <div className="featured-reels-grid">
-          {FEATURED_REELS.map((reel, idx) => (
-            <article
-              key={reel.id}
-              className={`featured-reel-card reveal ${visible ? 'is-visible' : ''}`}
-              style={{ '--reveal-delay': `${idx * 100}ms` }}
+        {/* INTERACTIVE MEDIA FILTER TABS */}
+        <div className="menu-tabs" role="tablist" aria-label="Filter videos and photos">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'ALL'}
+            className={`menu-tab-btn ${filter === 'ALL' ? 'active' : ''}`}
+            onClick={() => setFilter('ALL')}
+          >
+            <span>ALL MOMENTS</span>
+            <span className="menu-tab-count">{ALL_MEDIA.length}</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'VIDEOS'}
+            className={`menu-tab-btn ${filter === 'VIDEOS' ? 'active' : ''}`}
+            onClick={() => setFilter('VIDEOS')}
+          >
+            <Film size={13} />
+            <span>VIDEOS</span>
+            <span className="menu-tab-count">0{VIDEO_POLAROIDS.length}</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'PHOTOS'}
+            className={`menu-tab-btn ${filter === 'PHOTOS' ? 'active' : ''}`}
+            onClick={() => setFilter('PHOTOS')}
+          >
+            <Camera size={13} />
+            <span>FEAST PHOTOS</span>
+            <span className="menu-tab-count">0{FEAST_PHOTOS.length}</span>
+          </button>
+        </div>
+
+        {/* HARIKZ-STYLE TAPED POLAROID SCRAPBOOK GRID */}
+        <div className="polaroid-grid">
+          {items.map((item, idx) => (
+            <figure
+              key={item.id}
+              className={`polaroid-card reveal ${visible ? 'is-visible' : ''}`}
+              style={{ '--r': item.tilt, '--reveal-delay': `${(idx % 3) * 70}ms` }}
             >
+              <span className="polaroid-tape" aria-hidden="true" />
+
               <div
-                className="featured-video-shell"
-                onClick={() => setActiveReel(reel)}
-                onMouseEnter={() => setHoveredId(reel.id)}
+                className="polaroid-frame"
+                onClick={() => setActiveMedia(item)}
+                onMouseEnter={() => item.type === 'video' && setHoveredId(item.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setActiveReel(reel)}
-                aria-label={`Play ${reel.title}`}
+                onKeyDown={(e) => e.key === 'Enter' && setActiveMedia(item)}
+                aria-label={`Open ${item.title}`}
               >
-                <ReelCardVideo
-                  src={reel.videoSrc}
-                  posterTime={reel.id === 'showcase' ? 6.2 : 2.8}
-                  playing={hoveredId === reel.id}
-                />
-                <div className="video-overlay-grad" />
-                <span className="video-tag-badge">{reel.tag}</span>
-                <div className="video-play-fab">
-                  <Play size={26} fill="#090807" style={{ marginLeft: 3 }} />
-                </div>
+                {item.type === 'video' ? (
+                  <>
+                    <LazyPolaroidVideo
+                      src={item.videoSrc}
+                      poster={item.poster}
+                      posterTime={item.posterTime}
+                      shouldLoad={nearViewport}
+                      playing={hoveredId === item.id}
+                    />
+                    <div className="video-overlay-grad" />
+                    <span className="video-tag-badge">{item.tag}</span>
+                    <div className="video-play-fab story-play-fab">
+                      <Play size={22} fill="#090807" style={{ marginLeft: 3 }} />
+                    </div>
+                    {item.duration && <span className="story-duration">{item.duration}</span>}
+                  </>
+                ) : (
+                  <>
+                    <img src={item.imageSrc} alt={item.title} loading="lazy" />
+                    <span className="video-tag-badge">{item.tag}</span>
+                  </>
+                )}
               </div>
 
-              <div className="featured-reel-body">
-                <div
-                  className="mono-eyebrow"
-                  style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.64rem' }}
-                >
-                  <MapPin size={12} color="#e8a838" />
-                  <span>{reel.location}</span>
-                </div>
-                <h3 className="featured-reel-title">{reel.title}</h3>
-                <p className="featured-reel-desc">{reel.subtitle}</p>
-                <div className="highlight-chips">
-                  {reel.highlights.map((chip) => (
-                    <span key={chip} className="highlight-chip">
-                      {chip}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* BOTTOM 3 VERTICAL CLIENT TESTIMONIAL STORIES */}
-        <div className="stories-subhead">
-          <div className="mono-eyebrow">
-            <span className="mono-accent">HEARD AT THE TABLE</span> — REAL FAMILY REVIEWS
-          </div>
-          <div className="mono-eyebrow" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <Sparkles size={13} color="#e8a838" />
-            <span>TAP ANY REEL FOR AUDIO</span>
-          </div>
-        </div>
-
-        <div className="stories-grid">
-          {CLIENT_STORY_REELS.map((story, idx) => (
-            <article
-              key={story.id}
-              className={`story-card reveal ${visible ? 'is-visible' : ''}`}
-              style={{ '--reveal-delay': `${idx * 90}ms` }}
-            >
-              <div
-                className="story-video-shell"
-                onClick={() => setActiveReel(story)}
-                onMouseEnter={() => setHoveredId(story.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setActiveReel(story)}
-                aria-label={`Play ${story.title}`}
-              >
-                <ReelCardVideo
-                  src={story.videoSrc}
-                  posterTime={0.8}
-                  playing={hoveredId === story.id}
-                />
-                <div className="video-overlay-grad" />
-                <span className="video-tag-badge">{story.tag}</span>
-                <div className="video-play-fab story-play-fab">
-                  <Play size={22} fill="#090807" style={{ marginLeft: 3 }} />
-                </div>
-                <span className="story-duration">{story.duration}</span>
-              </div>
-
-              <div className="story-body">
-                <div className="story-meta">{story.location}</div>
-                <h3 className="story-title">{story.title}</h3>
-                <p className="story-quote">{story.quote}</p>
-              </div>
-            </article>
+              <figcaption className="polaroid-caption">
+                <span className="polaroid-hand">{item.caption}</span>
+                <span className="polaroid-meta-line">
+                  <MapPin size={11} color="#b46b1e" />
+                  <span>
+                    {item.title} · {item.location}
+                  </span>
+                </span>
+                {item.quote && <p className="polaroid-quote">{item.quote}</p>}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
 
-      {/* FULL-SCREEN THEATER LIGHTBOX MODAL WITH POST-WATCH WHATSAPP STRIP */}
-      {activeReel && (
+      {/* FULL-SCREEN VIDEO & PHOTO THEATER MODAL */}
+      {activeMedia && (
         <div
           className="theater-backdrop"
-          onClick={() => setActiveReel(null)}
+          onClick={() => setActiveMedia(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={activeReel.title}
+          aria-label={activeMedia.title}
         >
           <div className="theater-box" onClick={(e) => e.stopPropagation()}>
             <div className="theater-top">
               <div>
                 <div className="mono-eyebrow" style={{ color: 'var(--accent-gold)' }}>
-                  {activeReel.tag}
+                  {activeMedia.tag}
                 </div>
                 <div
                   style={{
@@ -199,19 +329,21 @@ export default function ReelsGallerySection({ onModalChange }) {
                     marginTop: '0.15rem',
                   }}
                 >
-                  {activeReel.title}
+                  {activeMedia.title}
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span className="mono-eyebrow" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <Volume2 size={14} color="#e8a838" /> AUDIO ON
-                </span>
+                {activeMedia.type === 'video' && (
+                  <span className="mono-eyebrow" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Volume2 size={14} color="#e8a838" /> AUDIO ON
+                  </span>
+                )}
                 <button
                   type="button"
-                  onClick={() => setActiveReel(null)}
+                  onClick={() => setActiveMedia(null)}
                   className="circle-arrow-btn"
-                  aria-label="Close video player"
+                  aria-label="Close gallery preview"
                 >
                   <X size={18} />
                 </button>
@@ -219,28 +351,36 @@ export default function ReelsGallerySection({ onModalChange }) {
             </div>
 
             <div className="theater-video-wrap">
-              <video
-                key={activeReel.videoSrc}
-                src={activeReel.videoSrc}
-                controls
-                autoPlay
-                playsInline
-              />
+              {activeMedia.type === 'video' ? (
+                <video
+                  key={activeMedia.videoSrc}
+                  src={activeMedia.videoSrc}
+                  controls
+                  autoPlay
+                  playsInline
+                />
+              ) : (
+                <img
+                  src={activeMedia.imageSrc}
+                  alt={activeMedia.title}
+                  style={{ maxHeight: '68vh', width: 'auto', objectFit: 'contain' }}
+                />
+              )}
             </div>
 
             <div className="theater-footer">
               <span className="mono-eyebrow" style={{ fontSize: '0.64rem' }}>
-                WANT A SETUP LIKE THIS FOR YOUR CELEBRATION?
+                WANT THIS FOR YOUR UPCOMING CELEBRATION?
               </span>
               <a
-                href={getReelWaLink(activeReel)}
+                href={getMediaWaLink(activeMedia)}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-gold-pill"
                 style={{ padding: '0.62rem 1.2rem', fontSize: '0.64rem' }}
               >
                 <MessageCircle size={14} />
-                <span>CHECK DATE ON WHATSAPP · {BRAND.leadContact.phoneDisplay}</span>
+                <span>WHATSAPP · {BRAND.leadContact.phoneDisplay}</span>
               </a>
             </div>
           </div>

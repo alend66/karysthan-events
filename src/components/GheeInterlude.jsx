@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const ORBIT_CARDS = [
   {
@@ -33,20 +33,38 @@ const ORBIT_CARDS = [
 
 export default function GheeInterlude() {
   const sectionRef = useRef(null);
-  const [offset, setOffset] = useState(0);
+  const cardRefs = useRef([]);
 
+  // 60FPS direct DOM parallax (desktop only; zero scroll cost on phones!)
   useEffect(() => {
-    const onScroll = () => {
+    if (window.innerWidth <= 820) return;
+    let rafId = null;
+
+    const update = () => {
+      rafId = null;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const center = rect.top + rect.height / 2 - window.innerHeight / 2;
-      setOffset(center / window.innerHeight);
+      if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
+      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      ORBIT_CARDS.forEach((card, idx) => {
+        const node = cardRefs.current[idx];
+        if (node) {
+          node.style.transform = `translate3d(0,${(offset * card.speed).toFixed(1)}px,0) rotate(${card.rot}deg)`;
+        }
+      });
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (rafId === null) rafId = requestAnimationFrame(update);
+    };
+
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
@@ -56,18 +74,22 @@ export default function GheeInterlude() {
         alt="Golden Kerala nadan ghee pouring"
         className="ghee-bg-img"
         loading="lazy"
+        decoding="async"
       />
 
-      {ORBIT_CARDS.map((card) => (
+      {ORBIT_CARDS.map((card, idx) => (
         <div
           key={card.label}
+          ref={(el) => {
+            cardRefs.current[idx] = el;
+          }}
           className="ghee-orbit-card"
           style={{
             ...card.pos,
-            transform: `translateY(${offset * card.speed}px) rotate(${card.rot}deg)`,
+            transform: `rotate(${card.rot}deg)`,
           }}
         >
-          <img src={card.src} alt={card.label} loading="lazy" />
+          <img src={card.src} alt={card.label} loading="lazy" decoding="async" />
           <div className="ghee-orbit-label">{card.label}</div>
         </div>
       ))}

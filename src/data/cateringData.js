@@ -616,33 +616,6 @@ export const BOOKING_ADDONS = [
   'Request Kitchen Tasting',
 ];
 
-export const HOUSE_PROMISES = [
-  {
-    num: '01',
-    quote:
-      'In Kerala, a Karyasthan is the trusted steward who shoulders every detail of the household. Make yours dreams happen — we cook, stage, and host so your family can simply celebrate.',
-    label: 'PROMISE NO. 01 · THE KARYASTHAN WORD',
-  },
-  {
-    num: '02',
-    quote:
-      'No handi is unsealed until your guests arrive — that first rush of saffron, cardamom, and warm Malabar dum belongs to the celebration.',
-    label: 'PROMISE NO. 02 · FRESHNESS FIRST',
-  },
-  {
-    num: '03',
-    quote:
-      'Whole spices are roasted fresh in our Avittathur kitchen — never pre-ground mixes, never shortcuts, whether serving 50 guests or a grand banquet.',
-    label: 'PROMISE NO. 03 · ZERO SHORTCUTS',
-  },
-  {
-    num: '04',
-    quote:
-      'From floral wedding stages and grand venue entrances to exotic tea bars and illuminated buffet islands — one team owns your entire day.',
-    label: 'PROMISE NO. 04 · COMPLETE EVENTS & CATERING',
-  },
-];
-
 export const CLIENT_FAQS = [
   {
     id: 'faq-capacity',

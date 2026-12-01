@@ -3,39 +3,57 @@ import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import { BRAND, HERO_DISHES } from '../data/cateringData';
 
 const SPARK_POSITIONS = [
-  { top: '20%', left: '22%', dx: -44, dy: -36 },
-  { top: '26%', left: '74%', dx: 52, dy: -28 },
-  { top: '62%', left: '18%', dx: -56, dy: 24 },
-  { top: '68%', left: '78%', dx: 48, dy: 30 },
-  { top: '16%', left: '52%', dx: 8, dy: -54 },
-  { top: '42%', left: '82%', dx: 64, dy: -8 },
-  { top: '46%', left: '14%', dx: -60, dy: 10 },
+  { top: '20%', left: '22%', dx: -44, dy: -38, delay: '0s', size: 6 },
+  { top: '26%', left: '74%', dx: 50, dy: -34, delay: '0.6s', size: 5 },
+  { top: '62%', left: '18%', dx: -52, dy: -20, delay: '1.2s', size: 5 },
+  { top: '68%', left: '78%', dx: 48, dy: -22, delay: '0.9s', size: 6 },
+  { top: '14%', left: '50%', dx: 6, dy: -50, delay: '0.3s', size: 7 },
+  { top: '42%', left: '82%', dx: 56, dy: -16, delay: '1.5s', size: 5 },
+  { top: '46%', left: '14%', dx: -54, dy: -14, delay: '1.8s', size: 6 },
+  { top: '32%', left: '34%', dx: -28, dy: -42, delay: '0.45s', size: 4 },
+  { top: '30%', left: '64%', dx: 32, dy: -44, delay: '1.05s', size: 5 },
 ];
 
 export default function HeroShowcase({ onSelectMenuCategory }) {
   const wrapperRef = useRef(null);
-  const [scrollState, setScrollState] = useState({
-    activeIdx: 0,
-    localProgress: 0,
-    totalProgress: 0,
-  });
+  const stillImgRef = useRef(null);
+  const actionImgRef = useRef(null);
+  const haloRef = useRef(null);
+  const progressFillRef = useRef(null);
+  const activeIdxRef = useRef(0);
+  const railItemRefs = useRef([]);
+  const [activeIdx, setActiveIdx] = useState(0);
 
-  // Preload all hero dish still & action images so scroll transitions are instant
+  // Keep active dish pill centered in mobile horizontal rail
   useEffect(() => {
-    HERO_DISHES.forEach((d) => {
+    if (window.innerWidth > 1080) return;
+    const chip = railItemRefs.current[activeIdx];
+    if (chip) {
+      chip.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+  }, [activeIdx]);
+
+  // Smart lazy preload: decode current dish + next dish only so mobile doesn't stall on initial load
+  useEffect(() => {
+    const preload = (idx) => {
+      const d = HERO_DISHES[idx];
+      if (!d) return;
       const i1 = new Image();
       i1.src = d.stillImage;
       if (d.actionImage !== d.stillImage) {
         const i2 = new Image();
         i2.src = d.actionImage;
       }
-    });
-  }, []);
+    };
+    preload(activeIdx);
+    preload(activeIdx + 1);
+  }, [activeIdx]);
 
+  // 60FPS direct-DOM scroll animation: ZERO React re-renders during continuous scrolling!
   useEffect(() => {
     let rafId = null;
 
-    const updateFromScroll = () => {
+    const applyFrame = () => {
       rafId = null;
       const el = wrapperRef.current;
       if (!el) return;
@@ -46,31 +64,55 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
       const totalProgress = passed / scrollable;
 
       const scaled = totalProgress * HERO_DISHES.length;
-      const activeIdx = Math.min(HERO_DISHES.length - 1, Math.floor(scaled));
+      const nextIdx = Math.min(HERO_DISHES.length - 1, Math.floor(scaled));
       const localProgress =
-        activeIdx === HERO_DISHES.length - 1 && totalProgress >= 0.999
+        nextIdx === HERO_DISHES.length - 1 && totalProgress >= 0.999
           ? 1
-          : scaled - activeIdx;
+          : scaled - nextIdx;
 
-      setScrollState((prev) => {
-        if (
-          prev.activeIdx === activeIdx &&
-          Math.abs(prev.localProgress - localProgress) < 0.004 &&
-          Math.abs(prev.totalProgress - totalProgress) < 0.002
-        ) {
-          return prev;
-        }
-        return { activeIdx, localProgress, totalProgress };
-      });
-    };
+      if (nextIdx !== activeIdxRef.current) {
+        activeIdxRef.current = nextIdx;
+        setActiveIdx(nextIdx);
+      }
 
-    const onScroll = () => {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateFromScroll);
+      if (progressFillRef.current) {
+        progressFillRef.current.style.width = `${Math.max(5, totalProgress * 100).toFixed(2)}%`;
+      }
+
+      const currentDish = HERO_DISHES[nextIdx];
+      const hasDual = currentDish.stillImage !== currentDish.actionImage;
+      const morphBlend = hasDual
+        ? Math.min(Math.max((localProgress - 0.28) / 0.34, 0), 1)
+        : 0;
+      const dynamicLift = Math.sin(localProgress * Math.PI);
+
+      if (stillImgRef.current) {
+        const sScale = hasDual ? 0.98 + localProgress * 0.1 : 0.88 + dynamicLift * 0.2;
+        const fY = hasDual ? -dynamicLift * 14 : (0.45 - localProgress) * 24 - dynamicLift * 10;
+        const tilt = hasDual ? 0 : (localProgress - 0.5) * 3;
+        stillImgRef.current.style.opacity = hasDual ? (1 - morphBlend).toFixed(3) : '1';
+        stillImgRef.current.style.transform = `translate3d(0,${fY.toFixed(1)}px,0) scale(${sScale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+      }
+
+      if (actionImgRef.current && hasDual) {
+        const aScale = 0.9 + morphBlend * 0.14 + Math.max(0, localProgress - 0.6) * 0.08;
+        const fY = -dynamicLift * 14 - 8 * morphBlend;
+        actionImgRef.current.style.opacity = morphBlend.toFixed(3);
+        actionImgRef.current.style.transform = `translate3d(0,${fY.toFixed(1)}px,0) scale(${aScale.toFixed(3)})`;
+      }
+
+      if (haloRef.current) {
+        const intensity = hasDual ? morphBlend : 0.35 + dynamicLift * 0.65;
+        haloRef.current.style.opacity = (0.32 + intensity * 0.44).toFixed(2);
+        haloRef.current.style.transform = `scale(${(0.84 + intensity * 0.3).toFixed(3)})`;
       }
     };
 
-    updateFromScroll();
+    const onScroll = () => {
+      if (rafId === null) rafId = window.requestAnimationFrame(applyFrame);
+    };
+
+    applyFrame();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
@@ -90,24 +132,9 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
-  const { activeIdx, localProgress, totalProgress } = scrollState;
   const dish = HERO_DISHES[activeIdx];
   const hasDualFrames = dish.stillImage !== dish.actionImage;
-
-  const morphBlend = hasDualFrames
-    ? Math.min(Math.max((localProgress - 0.28) / 0.34, 0), 1)
-    : 0;
-  const dynamicLift = Math.sin(localProgress * Math.PI);
-
-  const stillOpacity = hasDualFrames ? 1 - morphBlend : 1;
-  const actionOpacity = hasDualFrames ? morphBlend : 0;
-
-  const stillScale = hasDualFrames
-    ? 0.98 + localProgress * 0.1
-    : 0.96 + dynamicLift * 0.11;
-  const actionScale = 0.9 + morphBlend * 0.14 + Math.max(0, localProgress - 0.6) * 0.08;
-  const floatY = -dynamicLift * 14;
-  const sparkIntensity = hasDualFrames ? morphBlend : dynamicLift;
+  const isPayasam = dish.id === 'payasam';
 
   const checkDateWa = `https://wa.me/${BRAND.leadContact.whatsappNumber}?text=${encodeURIComponent(
     `Hello Karyasthan Events & Caterers, I would like to check celebration date availability and inquire about ${dish.titleLine1} ${dish.titleLine2}.`
@@ -164,12 +191,10 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
           </div>
 
           <div className="hero-action-row">
-            <a
-              href={BRAND.leadContact.phoneHref}
-              className="hero-call-pill"
-            >
+            <a href={BRAND.leadContact.phoneHref} className="hero-call-pill">
               <Phone size={13} />
-              <span>CALL {BRAND.leadContact.phoneDisplay}</span>
+              <span className="hero-btn-desktop">CALL {BRAND.leadContact.phoneDisplay}</span>
+              <span className="hero-btn-mobile">97472 08500</span>
             </a>
 
             <a
@@ -179,7 +204,8 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
               className="hero-wa-ghost"
             >
               <MessageCircle size={13} color="#4ade80" />
-              <span>WHATSAPP DATE</span>
+              <span className="hero-btn-desktop">WHATSAPP DATE</span>
+              <span className="hero-btn-mobile">WHATSAPP</span>
             </a>
           </div>
         </div>
@@ -217,46 +243,47 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
             </div>
           </div>
 
-          {/* Preloaded & Scroll-Morphed Studio Food Visual */}
-          <div className="hero-dish-visual">
+          {/* 60FPS Scroll-Morphed & Living Dish Visual */}
+          <div className={`hero-dish-visual ${isPayasam ? 'is-payasam' : ''}`}>
+            <div ref={haloRef} className="hero-splash-halo" aria-hidden="true" />
             <div className="hero-steam-layer" />
 
             <div className="hero-spice-dots" aria-hidden="true">
               {SPARK_POSITIONS.map((sp, i) => (
                 <span
                   key={i}
-                  className="spice-spark"
+                  className={`spice-spark ${isPayasam ? 'payasam-drop' : ''}`}
                   style={{
                     top: sp.top,
                     left: sp.left,
-                    opacity: 0.15 + sparkIntensity * 0.72,
-                    transform: `translate(${sp.dx * sparkIntensity}px, ${sp.dy * sparkIntensity}px) scale(${0.7 + sparkIntensity * 0.8})`,
+                    width: sp.size,
+                    height: sp.size,
+                    animationDelay: sp.delay,
+                    '--dx': `${sp.dx * 0.45}px`,
+                    '--dy': `${sp.dy * 0.45}px`,
                   }}
                 />
               ))}
             </div>
 
             <img
+              ref={stillImgRef}
               key={`${dish.id}-still`}
               src={dish.stillImage}
               alt={`${dish.titleLine1} ${dish.titleLine2}`}
-              className="hero-img-layer"
-              style={{
-                opacity: stillOpacity,
-                transform: `translateY(${floatY}px) scale(${stillScale})`,
-              }}
+              className={`hero-img-layer ${!hasDualFrames ? 'hero-img-breathe' : ''}`}
+              decoding="async"
             />
 
             {hasDualFrames && (
               <img
+                ref={actionImgRef}
                 key={`${dish.id}-action`}
                 src={dish.actionImage}
                 alt={`${dish.titleLine1} ${dish.titleLine2} action`}
                 className="hero-img-layer"
-                style={{
-                  opacity: actionOpacity,
-                  transform: `translateY(${floatY - 8 * morphBlend}px) scale(${actionScale})`,
-                }}
+                style={{ opacity: 0 }}
+                decoding="async"
               />
             )}
           </div>
@@ -280,6 +307,9 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
               {HERO_DISHES.map((item, idx) => (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    railItemRefs.current[idx] = el;
+                  }}
                   type="button"
                   onClick={() => jumpToDish(idx)}
                   className={`hero-table-item ${idx === activeIdx ? 'active' : ''}`}
@@ -303,10 +333,7 @@ export default function HeroShowcase({ onSelectMenuCategory }) {
           </div>
 
           <div className="hero-progress-track">
-            <div
-              className="hero-progress-fill"
-              style={{ width: `${Math.max(5, totalProgress * 100)}%` }}
-            />
+            <div ref={progressFillRef} className="hero-progress-fill" style={{ width: '5%' }} />
           </div>
 
           <a href="#menu" className="hero-skip-link">

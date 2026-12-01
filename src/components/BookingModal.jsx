@@ -349,14 +349,14 @@ export default function BookingModal({
             </div>
           </div>
 
-          <div style={{ marginTop: '1.35rem' }}>
+          <div className="booking-sticky-submit">
             <button type="submit" className="btn-gold-pill" style={{ width: '100%', justifyContent: 'center' }}>
               <MessageCircle size={15} />
-              <span>SEND TO WHATSAPP DESK ({BRAND.leadContact.phoneDisplay})</span>
+              <span>SEND TO WHATSAPP ({BRAND.leadContact.phoneDisplay})</span>
             </button>
             <div
               className="mono-eyebrow"
-              style={{ textAlign: 'center', marginTop: '0.65rem', fontSize: '0.64rem' }}
+              style={{ textAlign: 'center', marginTop: '0.55rem', fontSize: '0.62rem' }}
             >
               WE REPLY ON WHATSAPP AS SOON AS WE CAN
             </div>

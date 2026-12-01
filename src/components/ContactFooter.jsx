@@ -15,7 +15,7 @@ export default function ContactFooter({ onOpenBooking }) {
       <div className="container">
         <div className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="mono-eyebrow">
-            <span className="mono-accent">09</span> — VISIT &amp; BOOKING
+            <span className="mono-accent">08</span> — VISIT &amp; BOOKING
           </div>
 
           <h2 className="section-title" style={{ maxWidth: 820 }}>

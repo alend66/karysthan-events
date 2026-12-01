@@ -38,7 +38,9 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
 }
 
 body {
@@ -46,6 +48,7 @@ body {
   color: var(--text-cream);
   overflow-x: clip;
   line-height: 1.5;
+  -webkit-tap-highlight-color: rgba(232, 168, 56, 0.16);
 }
 
 /* Subtle luxury film grain below Navbar/Modals so video playback is crystal clear */
@@ -179,11 +182,11 @@ video {
   left: 0;
   right: 0;
   z-index: 120;
-  height: 72px;
+  min-height: calc(72px + env(safe-area-inset-top));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(1.1rem, 3.5vw, 3rem);
+  padding: env(safe-area-inset-top) max(clamp(1rem, 3.5vw, 3rem), env(safe-area-inset-right)) 0 max(clamp(1rem, 3.5vw, 3rem), env(safe-area-inset-left));
   background: linear-gradient(180deg, rgba(7, 6, 5, 0.92) 0%, rgba(7, 6, 5, 0.55) 75%, transparent 100%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -629,6 +632,14 @@ video {
   transition: all 0.25s ease;
 }
 
+.hero-btn-mobile {
+  display: none;
+}
+
+.hero-btn-desktop {
+  display: inline;
+}
+
 .hero-wa-ghost:hover {
   background: rgba(74, 222, 128, 0.16);
   border-color: var(--accent-green);
@@ -654,13 +665,12 @@ video {
   letter-spacing: 0.03em;
 }
 
-/* Center Visual Stage */
+/* Center Visual Stage (NO z-index / transform isolation so mix-blend-mode blends seamlessly with obsidian glow!) */
 .hero-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 5;
   overflow: visible;
 }
 
@@ -671,7 +681,21 @@ video {
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateY(-22px);
+  margin-top: -22px;
+}
+
+.hero-splash-halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(244, 196, 48, 0.24) 0%, rgba(224, 128, 44, 0.08) 46%, transparent 72%);
+  filter: blur(24px);
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.hero-dish-visual.is-payasam .hero-splash-halo {
+  background: radial-gradient(circle, rgba(248, 192, 148, 0.32) 0%, rgba(232, 168, 56, 0.14) 48%, transparent 72%);
 }
 
 .hero-img-layer {
@@ -682,9 +706,23 @@ video {
   object-fit: contain;
   pointer-events: none;
   will-change: transform, opacity;
-  -webkit-mask-image: radial-gradient(ellipse 63% 63% at 50% 50%, #000 48%, transparent 93%);
-  mask-image: radial-gradient(ellipse 63% 63% at 50% 50%, #000 48%, transparent 93%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 45%, transparent 73%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 45%, transparent 73%);
   mix-blend-mode: lighten;
+  transition: transform 0.22s ease-out, opacity 0.25s ease-out;
+}
+
+.hero-img-breathe {
+  animation: dishSplashBreathe 4.4s ease-in-out infinite;
+}
+
+@keyframes dishSplashBreathe {
+  0%, 100% {
+    filter: brightness(1) saturate(1.02);
+  }
+  50% {
+    filter: brightness(1.08) saturate(1.1);
+  }
 }
 
 /* Subtle rising volumetric steam inside Hero */
@@ -692,7 +730,6 @@ video {
   position: absolute;
   inset: -10% 12% 28%;
   pointer-events: none;
-  z-index: 6;
   background:
     radial-gradient(ellipse 40% 55% at 45% 60%, rgba(255, 240, 215, 0.08), transparent 72%),
     radial-gradient(ellipse 32% 48% at 60% 48%, rgba(244, 196, 48, 0.06), transparent 70%);
@@ -712,12 +749,11 @@ video {
   }
 }
 
-/* Floating Spice Sparkles during Action Phase */
+/* Floating Animated Spice & Payasam Splash Droplets */
 .hero-spice-dots {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 7;
 }
 
 .spice-spark {
@@ -726,8 +762,22 @@ video {
   height: 5px;
   border-radius: 50%;
   background: radial-gradient(circle, #ffe88a 0%, #e07b28 70%, transparent 100%);
-  box-shadow: 0 0 12px rgba(244, 196, 48, 0.7);
-  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+  box-shadow: 0 0 12px rgba(244, 196, 48, 0.72);
+  animation: dropletFloat 3.4s ease-in-out infinite;
+}
+
+.spice-spark.payasam-drop {
+  background: radial-gradient(circle, #fff3e0 0%, #f5b48c 55%, #e8a838 100%);
+  box-shadow: 0 0 14px rgba(248, 192, 148, 0.82);
+}
+
+@keyframes dropletFloat {
+  0%, 100% {
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.85);
+  }
+  50% {
+    transform: translate(calc(var(--dx, 0px) * 1.18), calc(var(--dy, 0px) - 16px)) scale(1.25);
+  }
 }
 
 /* Rotating Circular Stamp Top-Right of Dish */
@@ -1163,6 +1213,8 @@ video {
   gap: 1.8rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-left: clamp(1.25rem, 4vw, 3.25rem);
+  -webkit-overflow-scrolling: touch;
   padding: 0 clamp(1.25rem, 4vw, 3.25rem) 1.5rem;
   scrollbar-width: none;
 }
@@ -2659,14 +2711,24 @@ video {
 /* ==================== BOOKING MODAL ==================== */
 .booking-modal {
   width: min(94vw, 630px);
-  max-height: 90vh;
+  max-height: calc(90dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: #110e0b;
   border: 1px solid rgba(244, 196, 48, 0.3);
   border-radius: 20px;
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
   box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88);
   animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.booking-sticky-submit {
+  position: sticky;
+  bottom: -1px;
+  margin-top: 1.25rem;
+  padding: 0.9rem 0 0.25rem;
+  background: linear-gradient(180deg, rgba(17, 14, 11, 0) 0%, #110e0b 26%);
+  z-index: 4;
 }
 
 .addon-chips-grid {
@@ -2804,9 +2866,9 @@ video {
   }
 
   .hero-dish-visual {
-    width: min(86vw, 460px);
-    height: min(36vh, 320px);
-    transform: translateY(-4px);
+    width: min(86vw, 440px);
+    height: min(33dvh, 290px);
+    margin-top: -4px;
   }
 
   .hero-giant-word-wrap {
@@ -2888,9 +2950,32 @@ video {
     display: inline-flex;
   }
 
+  .hero-sticky {
+    padding: calc(70px + env(safe-area-inset-top)) max(1.1rem, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left));
+    gap: 0.35rem;
+  }
+
   .hero-brand-line,
   .hero-tagline-chip {
     display: none;
+  }
+
+  .hero-index-row {
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-big-num {
+    font-size: 2.35rem;
+  }
+
+  .hero-dish-cat {
+    font-size: 0.62rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .hero-dish-title {
+    font-size: clamp(1.65rem, 6.4vw, 2.2rem);
+    margin-bottom: 0.45rem;
   }
 
   .hero-dish-desc {
@@ -2899,11 +2984,63 @@ video {
     -webkit-box-orient: vertical;
     overflow: hidden;
     font-size: 0.84rem;
+    line-height: 1.48;
+    margin-bottom: 0.55rem;
+  }
+
+  .hero-dish-meta {
+    gap: 0.65rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-badge-pill {
+    font-size: 0.98rem;
+  }
+
+  /* Equal 2-column Call + WhatsApp row so hero fits Android 360px & iPhone SE 375x667 cleanly */
+  .hero-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 0.15rem;
+  }
+
+  .hero-btn-desktop {
+    display: none;
+  }
+
+  .hero-btn-mobile {
+    display: inline;
+  }
+
+  .hero-call-pill,
+  .hero-wa-ghost {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.64rem;
+    min-height: 38px;
+  }
+
+  .hero-dish-visual {
+    width: min(84vw, 350px);
+    height: min(30dvh, 250px);
+    margin-top: 0;
+  }
+
+  .hero-giant-word {
+    font-size: clamp(2.65rem, 11.8vw, 4.4rem);
+  }
+
+  .hero-giant-word.compact {
+    font-size: clamp(2.2rem, 9.2vw, 3.6rem);
   }
 
   .hero-bottom-bar {
     grid-template-columns: 1fr auto;
     gap: 0.75rem;
+    padding-top: 0.25rem;
   }
 
   .hero-scroll-hint,
@@ -2913,7 +3050,8 @@ video {
 
   .menu-row {
     grid-template-columns: 32px 1fr;
-    gap: 0.65rem;
+    gap: 0.6rem;
+    padding: 1.25rem 0.25rem;
   }
 
   .menu-row-desc,
@@ -2924,7 +3062,9 @@ video {
   }
 
   .spice-row {
-    grid-template-columns: 34px 1fr;
+    grid-template-columns: 32px 1fr;
+    gap: 0.65rem 0.9rem;
+    padding: 1.25rem 0;
   }
 
   .spice-note {
@@ -2938,31 +3078,86 @@ video {
   .form-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Prevent iOS Safari automatic zoom on form field tap */
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 640px) {
-  .nav-logo-wrap {
-    width: 54px;
+  .navbar {
+    min-height: calc(64px + env(safe-area-inset-top));
   }
 
+  .mobile-nav-drawer {
+    top: calc(64px + env(safe-area-inset-top));
+  }
+
+  .nav-logo-wrap {
+    width: 52px;
+  }
+
+  .nav-brand {
+    gap: 0.5rem;
+  }
+
+  .nav-brand-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+  }
+
+  .nav-brand-suffix,
   .nav-brand-sub,
   .nav-shortlist-btn {
     display: none;
   }
 
+  .nav-cta {
+    padding: 0.46rem 0.8rem;
+    font-size: 0.62rem;
+  }
+
   .menu-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 0.35rem;
     -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
   }
 
+  .contact-card {
+    padding: 1.35rem 1.2rem;
+  }
+
+  .live-clock-card {
+    padding: 1.15rem 1.1rem;
+  }
+
+  .contact-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-cta-row > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-meta-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.65rem 1.1rem;
+  }
+
   .concierge-dock {
-    left: 0.85rem;
-    right: 0.85rem;
-    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    left: max(0.8rem, env(safe-area-inset-left));
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
     justify-content: space-between;
     padding: 0.35rem 0.45rem;
   }
@@ -2970,7 +3165,7 @@ video {
   .dock-btn {
     flex: 1;
     justify-content: center;
-    padding: 0.62rem 0.5rem;
+    padding: 0.62rem 0.45rem;
     font-size: 0.6rem;
     letter-spacing: 0.1em;
   }
@@ -2980,7 +3175,7 @@ video {
   }
 
   .footer-monument {
-    padding-bottom: 4.5rem;
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -2999,5 +3194,349 @@ video {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+
+/* ==================== HARIKZ-STYLE TAPED POLAROID GALLERY ==================== */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 2.8rem 2rem;
+  padding-top: 1.4rem;
+}
+
+.polaroid-card {
+  position: relative;
+  background: #fdf9ee;
+  padding: 13px 13px 20px;
+  border-radius: 3px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
+  transform: rotate(var(--r, -1.5deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid-card.reveal.is-visible {
+  transform: rotate(var(--r, -1.5deg));
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.02) !important;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.72);
+  z-index: 5;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(180deg, rgba(242, 186, 70, 0.86), rgba(226, 162, 46, 0.74));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.polaroid-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  background: #080706;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.polaroid-frame img,
+.polaroid-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  padding-top: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.polaroid-hand {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.52rem;
+  line-height: 1.15;
+  color: #1f1914;
+}
+
+.polaroid-meta-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a5422;
+}
+
+.polaroid-quote {
+  margin-top: 0.35rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.42;
+  color: #3a3027;
+  max-width: 96%;
+}
+
+/* ==================== HARIKZ-STYLE EECO DELIVERY VAN & ROAD ==================== */
+.eeco-scene {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  z-index: 65;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.eeco-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(22px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #1b1714 0%, #100d0b 100%);
+  border-top: 2px solid rgba(232, 168, 56, 0.45);
+}
+
+.eeco-road::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, rgba(245, 230, 184, 0.78) 0 32px, transparent 32px 80px);
+  background-position-x: var(--rx, 0px);
+}
+
+.eeco-van {
+  position: absolute;
+  left: clamp(14px, 5vw, 72px);
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: clamp(150px, 16vw, 224px);
+  animation: eecoBob 0.85s ease-in-out infinite alternate;
+  transition: rotate 0.22s ease-out;
+  will-change: transform;
+}
+
+@keyframes eecoBob {
+  to {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+.eeco-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65));
+}
+
+.eeco-wheel {
+  position: absolute;
+  width: 15.8%;
+  aspect-ratio: 1;
+  margin: -7.9% 0 0 -7.9%;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.eeco-wheel svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.eeco-beam {
+  position: absolute;
+  left: 93%;
+  top: 63%;
+  transform-origin: 0% 50%;
+  transform: translateY(-50%) rotate(4deg);
+  width: clamp(110px, 22vw, 260px);
+  height: 54px;
+  background: radial-gradient(ellipse at 0% 50%, rgba(255, 245, 200, 0.62) 0%, rgba(244, 196, 48, 0.22) 38%, transparent 74%);
+  clip-path: polygon(0% 44%, 100% 6%, 100% 94%, 0% 56%);
+  pointer-events: none;
+}
+
+.eeco-lamp-glow {
+  position: absolute;
+  left: 92%;
+  top: 62%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff9db;
+  box-shadow: 0 0 12px 5px rgba(255, 236, 150, 0.85);
+}
+
+.eeco-puffs {
+  position: absolute;
+  left: -10px;
+  bottom: 14%;
+  pointer-events: none;
+}
+
+.eeco-puffs i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(245, 239, 227, 0.26);
+  animation: puffDrift 1.4s ease-out infinite;
+}
+
+.eeco-puffs i:nth-child(2) {
+  animation-delay: 0.45s;
+}
+
+.eeco-puffs i:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+@keyframes puffDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-26px, -10px, 0) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ==================== 60FPS MOBILE ZERO-LAG GPU OPTIMIZATIONS ==================== */
+@media (max-width: 820px) {
+  /* Kill expensive mobile GPU compositors that cause scroll lag on Android & iOS */
+  body::after {
+    display: none;
+  }
+
+  .navbar,
+  .navbar.scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 7, 6, 0.96);
+  }
+
+  .mobile-nav-drawer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(9, 8, 7, 0.98);
+  }
+
+  .video-tag-badge {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero-steam-layer,
+  .hero-splash-halo {
+    display: none;
+  }
+
+  .hero-giant-word,
+  .handi-masked-word {
+    filter: none;
+  }
+
+  .hero-img-layer {
+    transition: none;
+  }
+
+  .eeco-scene {
+    height: 92px;
+  }
+
+  .eeco-road {
+    height: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .eeco-road::after {
+    top: 6px;
+    height: 2.5px;
+  }
+
+  .eeco-van {
+    left: 12px;
+    width: 132px;
+    bottom: calc(7px + env(safe-area-inset-bottom));
+  }
+
+  .eeco-svg {
+    filter: none;
+  }
+
+  .eeco-beam {
+    width: 110px;
+    height: 36px;
+  }
+
+  .polaroid-grid {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+    padding: 1rem 0.25rem 0;
+  }
+
+  .polaroid-card,
+  .polaroid-card.reveal.is-visible {
+    transform: rotate(calc(var(--r, 0deg) * 0.4));
+    max-width: 100%;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 480px) {
+  /* Extra-tight vertical harmony for iPhone SE (375x667) & compact Android phones */
+  .hero-sticky {
+    padding-top: calc(64px + env(safe-area-inset-top));
+    gap: 0.22rem;
+  }
+  .hero-big-num {
+    font-size: 2rem;
+  }
+  .hero-dish-title {
+    font-size: 1.55rem;
+    margin-bottom: 0.3rem;
+  }
+  .hero-dish-desc {
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+  }
+  .hero-dish-meta {
+    margin-bottom: 0.4rem;
+  }
+  .hero-dish-visual {
+    height: min(27dvh, 195px);
+  }
+  .hero-giant-word {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+  .hero-stamp {
+    width: 64px;
+    height: 64px;
   }
 }

@@ -10,11 +10,10 @@ import SpicesSection from './components/SpicesSection';
 import MenuSection from './components/MenuSection';
 import PackagesSection from './components/PackagesSection';
 import GheeInterlude from './components/GheeInterlude';
-import PromiseCarousel from './components/PromiseCarousel';
 import FaqSection from './components/FaqSection';
 import ContactFooter from './components/ContactFooter';
 import BookingModal from './components/BookingModal';
-import FloatingConciergeDock from './components/FloatingConciergeDock';
+import DeliveryVanRoad from './components/DeliveryVanRoad';
 
 const SHORTLIST_STORAGE_KEY = 'karyasthan_shortlist_v1';
 
@@ -82,17 +81,12 @@ export default function App() {
         />
         <PackagesSection onConfigurePackage={handleConfigurePackage} />
         <GheeInterlude />
-        <PromiseCarousel />
         <FaqSection />
       </main>
 
       <ContactFooter onOpenBooking={handleOpenBooking} />
 
-      <FloatingConciergeDock
-        shortlist={shortlist}
-        isModalOpen={bookingOpen || reelModalOpen}
-        onOpenBooking={handleOpenBooking}
-      />
+      <DeliveryVanRoad isModalOpen={bookingOpen || reelModalOpen} />
 
       <BookingModal
         isOpen={bookingOpen}

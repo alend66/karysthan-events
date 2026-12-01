@@ -50,25 +50,35 @@ const TOKENS = [
 
 export default function ManifestoSection() {
   const sectionRef = useRef(null);
-  const [litRatio, setLitRatio] = useState(0.25);
+  const [litCount, setLitCount] = useState(10);
+  const totalWords = TOKENS.filter((t) => t.type === 'word').length;
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = null;
+    const update = () => {
+      rafId = null;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const progress = (vh * 0.82 - rect.top) / (rect.height + vh * 0.2);
-      setLitRatio(Math.min(Math.max(progress, 0.08), 1));
+      if (rect.bottom < -50 || rect.top > vh + 50) return;
+      const progress = (vh * 0.9 - rect.top) / (rect.height + vh * 0.12);
+      const next = Math.ceil(Math.min(Math.max(progress, 0.14), 1) * totalWords);
+      setLitCount((prev) => (prev === next ? prev : next));
     };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const onScroll = () => {
+      if (rafId === null) rafId = requestAnimationFrame(update);
+    };
 
-  const wordTokens = TOKENS.filter((t) => t.type === 'word');
-  const litCount = Math.ceil(litRatio * wordTokens.length);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [totalWords]);
+
   let wordCounter = 0;
 
   return (

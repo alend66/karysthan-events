@@ -76,7 +76,9 @@ export default function Navbar({ shortlistCount, onOpenBooking }) {
             />
           </div>
           <div className="nav-brand-text">
-            <span className="nav-brand-name">KARYASTHAN EVENTS &amp; CATERERS</span>
+            <span className="nav-brand-name">
+              KARYASTHAN<span className="nav-brand-suffix"> EVENTS &amp; CATERERS</span>
+            </span>
             <span className="nav-brand-sub">{BRAND.tagline}</span>
           </div>
         </a>
